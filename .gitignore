@@ -1,0 +1,7 @@
+# Descargas y archivos intermedios: se regeneran en cada actualización
+work/*
+!work/prev2526/
+work/prev2526/*
+!work/prev2526/data.json
+site/index.pre-i18n.html
+node_modules/

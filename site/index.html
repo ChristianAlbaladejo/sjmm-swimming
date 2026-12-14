@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadadores CN San Javier Mar Menor</title>
+<meta name="claude:search" content="Panel de estadísticas de los nadadores de un club de natación en la Liga Máster y la Liga Infantil-Junior-Absoluta regional, más el reglamento de la liga de aguas abiertas. Cada nadador busca su nombre y ve sus resultados, su puesto en su categoría, cuántos puntos le faltan para el podio y qué tiempos necesita para sumar más puntos o batir mejores marcas. Estilo de informe deportivo con franjas azul cielo y acentos naranjas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#4d6178,#9db1c7);--sky:#4fb3e8;--deep:light-dark(#10223a,#081120);--line:light-dark(#dbe7f1,#22364f);--card:light-dark(#f3f8fc,#112238);--acc:#ff7a1a;--good:light-dark(#0a7f55,#3fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:19px;line-height:1.2}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--sky);color:#0b1726;padding:28px 0 30px}
+header p{margin:.2em 0 0;max-width:70ch}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
+nav a[aria-current]{background:var(--acc);color:#10223a}
+#lang{margin-left:auto;flex:none;position:sticky;right:0;box-shadow:-10px 0 10px var(--deep);background:var(--deep);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.fig{background:#ffffffd9;border-radius:12px;padding:12px 14px;color:#10223a}
+.fig b{display:block;font:700 34px/1 Outfit,sans-serif}
+.fig span{font-size:14px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.find{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input,select{font:16px Inter,sans-serif;padding:11px 12px;border:2px solid #10223a;border-radius:10px;background:#fff;color:#10223a;min-height:46px}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#q{flex:1 1 260px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:16px}
+.list a{display:block;text-decoration:none;background:var(--card);border-radius:10px;padding:10px 12px;border-left:5px solid var(--sky);min-height:44px}
+.list a small{display:block;color:var(--mut)}
+.list a.m{border-left-color:var(--acc)}.rec{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}.est{color:var(--mut);font-size:12px}tr.no td{opacity:.6}.list a.a{border-left-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--card);font-size:13px;font-weight:600}
+.p1{background:#ffcf3f;color:#10223a}.p2{background:#cfd8e2;color:#10223a}.p3{background:#e3a26a;color:#10223a}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.card{background:var(--card);border-radius:14px;padding:18px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--sky)}
+.bar i.me{background:var(--acc)}
+.mut{color:var(--mut)}
+.acc{color:var(--acc);font-weight:700}
+.good{color:var(--good);font-weight:600}
+.tip{border-left:5px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:8px 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.kv div{background:var(--card);border-radius:12px;padding:10px 12px}
+.kv b{display:block;font:700 28px/1.1 Outfit,sans-serif}
+.kv span{font-size:13px;color:var(--mut)}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}
+footer{padding:30px 0;color:var(--mut);font-size:14px}
+.hide{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap hero">
+ <div>
+  <h1 data-i18n="h1">C.N. San Javier Mar Menor, temporada 26/27</h1>
+  <p id="lead" data-i18n="lead"></p>
+  <div class="find"><input id="q" type="search" data-i18n-ph="q_ph" data-i18n-aria="q_aria" autocomplete="off"><select id="lg" data-i18n-aria="lg_aria"><option value="" data-i18n="opt_all"></option><option value="master" data-i18n="opt_master"></option><option value="ija" data-i18n="opt_ija"></option><option value="aa" data-i18n="opt_aa"></option></select></div>
+ </div>
+ <div class="figs" id="figs"></div>
+</div></header>
+<nav><div class="wrap" id="nav"><a href="#nadadores" data-i18n="nav_sw"></a><a href="#proximas" data-i18n="nav_next"></a><a href="#club" data-i18n="nav_club"></a><a href="#aguas-abiertas" data-i18n="nav_aa"></a><a href="#reglas" data-i18n="nav_rules"></a><a href="#fuentes" data-i18n="nav_src"></a><select id="lang" data-i18n-aria="lang_aria"></select></div></nav>
+<main>
+<section id="nadadores"><div class="wrap"><h2 data-i18n="h_sw"></h2><p class="mut" id="cnt" data-i18n="loading"></p><div class="list" id="list"></div></div></section>
+<section id="ficha" class="hide"><div class="wrap" id="sw"></div></section>
+<section id="proximas"><div class="wrap" id="proxv"><h2 data-i18n="h_next"></h2></div></section>
+<section id="club"><div class="wrap" id="clubv"><h2 data-i18n="h_club"></h2></div></section>
+<section id="aguas-abiertas"><div class="wrap">
+ <h2 data-i18n="h_aa"></h2>
+ <div id="aav"><p class="mut" data-i18n="aa_loading"></p></div>
+ <div class="grid2">
+  <div class="card"><h3 data-i18n="aa_c1_h"></h3><div id="aa1"></div><p class="mut" data-i18n="aa_c1_p"></p></div>
+  <div class="card"><h3 data-i18n="aa_c2_h"></h3><div id="aa2"></div><p class="mut" data-i18n="aa_c2_p"></p></div>
+ </div>
+ <h3 style="margin-top:24px" data-i18n="aa_cal_h"></h3>
+ <div class="scroll"><table class="stack"><thead><tr><th data-i18n="th_date"></th><th data-i18n="th_crossing"></th><th data-i18n="th_place"></th></tr></thead><tbody id="aacal"></tbody></table></div>
+ <p class="mut" data-i18n="aa_cats"></p>
+</div></section>
+<section id="reglas"><div class="wrap">
+ <h2 data-i18n="h_rules"></h2>
+ <div class="grid2">
+  <div class="card"><h3 data-i18n="rules_m_h"></h3><div id="mpts"></div>
+   <p data-i18n="rules_m_p"></p>
+   <p class="acc" data-i18n="rules_m_key"></p></div>
+  <div class="card"><h3 data-i18n="rules_i_h"></h3>
+   <p data-i18n="rules_i_p1"></p>
+   <p data-i18n="rules_i_p2"></p>
+   <p class="acc" data-i18n="rules_i_key"></p></div>
+ </div>
+</div></section>
+<section id="fuentes"><div class="wrap">
+ <h2 data-i18n="h_src"></h2>
+ <ul>
+  <li data-i18n="src1"></li>
+  <li data-i18n="src2"></li>
+  <li data-i18n="src3"></li>
+  <li data-i18n="src4"></li>
+  <li><span id="srcrec" data-i18n="src5"></span>: <a href="https://rfen.es/especialidades/master/section/ficheros-records-masters/">rfen.es</a>.</li>
+  <li><span id="srcaq" data-i18n="src6"></span>: <a href="https://www.worldaquatics.com/swimming/points">worldaquatics.com</a>.</li>
+  <li data-i18n="src7"></li>
+  <li data-i18n="src8"></li>
+ </ul>
+</div></section>
+</main>
+<footer><div class="wrap"><span data-i18n="footer"></span> <span id="upd"></span></div></footer>
+<script src="i18n.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{if(s==null)return'';const m=Math.floor(s/60),r=(s-m*60).toFixed(2);return m?m+':'+r.padStart(5,'0'):r};
+const nice=n=>{const[a,b='']=n.split(',');const t=w=>w.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu,(x,p,c)=>p+c.toUpperCase());return (b?t(b.trim())+' ':'')+t(a)};
+const surf=n=>{const[a,b='']=n.split(',');const t=w=>w.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu,(x,p,c)=>p+c.toUpperCase());return t(a.trim())+(b?', '+t(b.trim()):'')};
+const abc=(a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'});
+// ===== idioma =====
+const LANGS=Object.keys(I18N);
+let LANG=(()=>{try{const v=localStorage.getItem('lang');if(LANGS.includes(v))return v}catch(e){}const n=(navigator.languages||[navigator.language||'es']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.includes(x));return n||'es'})();
+const T=(k,...a)=>{const s=(I18N[LANG]&&I18N[LANG][k])??I18N.es[k]??k;return String(s).replace(/\{(\d)\}/g,(m,i)=>a[i]??'')};
+const has=k=>k in I18N.es;
+const ord=n=>{n=+n;if(LANG=='es')return n+'º';if(LANG=='en'){const a=n%10,b=n%100;return n+(a==1&&b!=11?'st':a==2&&b!=12?'nd':a==3&&b!=13?'rd':'th')}if(LANG=='fr')return n==1?'1er':n+'e';return n+'.'};
+const ST=st=>has('st_'+st)?T('st_'+st):st;
+const GS=g=>T('g_'+g),GL=g=>T('G_'+g);
+const CAT=c=>c&&has('cat_'+c)?T('cat_'+c):(c||'');
+const loc=s=>String(s||'').replace('Por definir',T('tbd')).replace('por confirmar',T('tbc')).replace(/piscina (\d+) m/,(m,n)=>T('pool',n));
+const applyStatic=()=>{document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-i18n]').forEach(e=>{e.innerHTML=T(e.dataset.i18n)});
+ document.querySelectorAll('[data-i18n-ph]').forEach(e=>e.placeholder=T(e.dataset.i18nPh));
+ document.querySelectorAll('[data-i18n-aria]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.i18nAria)));
+ $('#lang').innerHTML=LANGS.map(l=>`<option value="${l}"${l==LANG?' selected':''}>${esc(I18N[l]._name)}</option>`).join('')};
+applyStatic();
+const AA1=[25,20,17,15,13,11,9,7,5,3],AA2=[40,35,32,30,28,26,24,22,21,19,17,15,13,11,9];
+const bars=(a,max,lab)=>a.map((v,i)=>`<div class="bar"><span>${lab(i)}</span><i style="width:${v/max*100}%"></i><b>${v}</b></div>`).join('');
+const CAL=[['01/05/2026','V Vuelta a nado al Faro de Mazarrón','Puerto de Mazarrón'],['27/06/2026','IV Travesía Solidaria La Manga','La Manga'],['12/07/2026','XXI Travesía Internacional Playas de San Javier','Playa del Mediterráneo, La Manga'],['26/07/2026','Travesía a nado Isla del Fraile','Águilas'],['02/08/2026','XI Travesía Isla San Juan de Terreros · III Regional AA (bonus)','San Juan de los Terreros'],['12/09/2026','II Desafío Pecio Fenicio','Mazarrón'],['19/09/2026','XXXIII Travesía a nado al Puerto de Cartagena','Cartagena']];
+const staticDyn=()=>{$('#aa1').innerHTML=bars(AA1,40,i=>ord(i+1));$('#aa2').innerHTML=bars(AA2,40,i=>ord(i+1));
+ $('#aacal').innerHTML=CAL.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')};
+staticDyn();
+let DATA=null;
+$('#lang').onchange=e=>{LANG=e.target.value;try{localStorage.setItem('lang',LANG)}catch(x){}const q=$('#q').value,l=$('#lg').value;applyStatic();$('#q').value=q;$('#lg').value=l;staticDyn();if(DATA)init(DATA,true)};
+
+fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;init(d)}).catch(e=>{console.error(e);$('#cnt').textContent=T('load_err')});
+
+function init(D,keep){
+ const SJ=D.clubs.findIndex(c=>/san javier/i.test(c));
+ const FB={'F|200|Braza':132.5,'F|400|Estilos':255.48};
+ const base=e=>D.B[e]||FB[D.ev[e].join('|')];
+ const aqua=(e,s)=>{const b=base(e);return b&&s?Math.floor(1000*(b/s)**3):null};
+ const needT=(e,p)=>base(e)/Math.cbrt(p/1000);
+ const evN=(d,st)=>d+(typeof d=='number'||/^\d+$/.test(d)?' m ':' ')+ST(st);
+ const evn=e=>{const[g,d,s]=D.ev[e];return evN(d,s)};
+ const meetName=m=>{const x=D.meets[m],n=(x.name.match(/^\d+/)||[''])[0];return T(x.league=='master'?'jm':'ji',n)};
+ const compName=c=>c.tipo=='liga'?T('jm',c.id.replace(/\D/g,'')):c.nombre;
+ const catLab=mg=>'+'+mg.split('|')[1].replace('+','');
+ const R=D.R.map(r=>({m:r[0],e:r[1],cat:r[2],pl:r[3],s:r[4],t:r[5],p:r[6],st:r[7]}));
+ const lg=m=>D.meets[m].league;
+ const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+ const slugify=s=>fold(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const SW=D.sw.map((s,i)=>({i,name:s[0],yob:s[1],g:s[2],club:s[3],res:[],slug:slugify(s[0])+'-'+s[1]}));
+ R.forEach(r=>SW[r.s].res.push(r));
+ const year=y=>(+y>30?1900:2000)+ +y;
+ // clasificaciones de liga
+ const mGroup=s=>{const r=s.res.filter(r=>lg(r.m)=='master');if(!r.length)return null;return s.g+'|'+r[r.length-1].cat};
+ const ijaGroup=s=>{const r=s.res.filter(r=>lg(r.m)=='ija');if(!r.length)return null;const c=r[r.length-1].cat;return c=='ABSOLUTO'?s.g+'|ABS':s.g+'|'+year(s.yob)};
+ const mScore=s=>{const p=s.res.filter(r=>lg(r.m)=='master'&&r.p).map(r=>r.p).sort((a,b)=>b-a);return{tot:p.slice(0,8).reduce((a,b)=>a+b,0),n:p.length}};
+ const ijaN=s=>{const c=s.res.filter(r=>lg(r.m)=='ija').map(r=>r.cat).pop();return c=='ABSOLUTO'?10:c=='JUNIOR'?14:16};
+ const ijaScore=s=>{const best={};s.res.filter(r=>lg(r.m)=='ija'&&r.p).forEach(r=>{best[r.e]=Math.max(best[r.e]||0,r.p)});const p=Object.values(best).sort((a,b)=>b-a);const N=ijaN(s);return{tot:p.slice(0,N).reduce((a,b)=>a+b,0),n:p.length,N,avg:p.length?Math.round(p.reduce((a,b)=>a+b,0)/p.length):0}};
+ const ijaLab=s=>s.ig.endsWith('ABS')?T('abs'):T('born',year(s.yob));
+ const groups={};
+ SW.forEach(s=>{const mg=mGroup(s);if(mg){s.mg=mg;s.ms=mScore(s);(groups['M'+mg]=groups['M'+mg]||[]).push(s)}const ig=ijaGroup(s);if(ig){s.ig=ig;s.is=ijaScore(s);(groups['I'+ig]=groups['I'+ig]||[]).push(s)}});
+ for(const k in groups)groups[k].sort((a,b)=>(k[0]=='M'?b.ms.tot-a.ms.tot:b.is.tot-a.is.tot));
+ const mine=SW.filter(s=>s.club==SJ);
+ // aguas abiertas: clasificación estimada por categoría de liga y enlace con la ficha de piscina
+ const AAD=D.AA,AAG={};
+ const key2=n=>{const[a,b='']=fold(n).toUpperCase().split(',');return a.trim().split(/\s+/)[0]+'|'+b.trim().split(/\s+/)[0]};
+ const aaPos=p=>p&&p.cat&&AAG[p.g+p.cat]?AAG[p.g+p.cat].indexOf(p)+1:0;
+ if(AAD){AAD.P=AAD.people.map(p=>({n:p[0],club:p[1],g:p[2],cat:p[3],tot:p[4],res:p[5]}));
+  AAD.P.forEach(p=>{if(p.cat)(AAG[p.g+p.cat]=AAG[p.g+p.cat]||[]).push(p)});for(const k in AAG)AAG[k].sort((a,b)=>b.tot-a.tot);
+  AAD.P.filter(p=>/san javier/i.test(p.club)).forEach(p=>{const s=mine.find(x=>x.g==p.g&&key2(x.name)==key2(p.n));
+   if(s)s.aa=p;else mine.push({i:'aa'+mine.length,name:p.n,yob:'',g:p.g,club:SJ,res:[],aa:p,slug:slugify(p.n)+'-aa'})})}
+ mine.sort(abc);
+ const bySlug={};mine.forEach(s=>bySlug[s.slug]=s);
+ // cifras de cabecera
+ const sjR=R.filter(r=>SW[r.s].club==SJ&&r.pl);
+ const pods=sjR.filter(r=>r.pl<=3&&lg(r.m)=='master').length;
+ const clubPts=(m,c)=>R.filter(r=>r.m==m&&SW[r.s].club==c&&r.p).reduce((a,r)=>a+r.p,0)+D.REL.filter(r=>r[0]==m&&r[4]==c&&r[6]).reduce((a,r)=>a+r[6],0);
+ const mm=D.meets.map((x,i)=>i).filter(i=>lg(i)=='master');
+ const ranks=mm.map(m=>D.clubs.map((c,i)=>[i,clubPts(m,i)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]));
+ const sjPos=ranks.map(t=>t.findIndex(x=>x[0]==SJ)+1);
+ // ===== planificador: estimación de tiempos y puestos en las próximas pruebas =====
+ const PL=D.PLAN,AQB=D.AQB||{},today=new Date().toISOString().slice(0,10);
+ const LG=PL.liga,comps=PL.competiciones.map(c=>({...c,ev:(c.pruebas||(c.sesiones||[]).flat()).map(p=>p.split('|'))}));
+ comps.forEach(c=>{if(c.sesiones)c.ses=c.sesiones.map(a=>a.map(p=>p.split('|')))});
+ const ligaC=comps.filter(c=>c.tipo=='liga'),left=ligaC.slice(mm.length),next=comps.filter(c=>c.fecha>=today);
+ const mres=s=>s.res.filter(r=>lg(r.m)=='master'&&r.t);
+ const PREV=D.PREV||{},aqk=(g,k,t)=>{const b=AQB[g+'|'+k];return b&&t?1000*(b/t)**3:0};
+ // marcas conocidas: esta temporada (liga) y, si no la ha nadado aún, su mejor marca máster 25/26 en 25 m
+ const known=s=>{if(s.K)return s.K;const K={};mres(s).forEach(r=>{const[g,d,st]=D.ev[r.e],k=d+'|'+st;if(!K[k]||r.t<K[k].t)K[k]={t:r.t,src:'cur'}});const P=PREV[s.i]||{};for(const k in P)if(!K[k])K[k]={t:P[k],src:'prev'};return s.K=K};
+ const med=a=>{const b=a.slice().sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
+ const MS=SW.filter(s=>s.mg);
+ // factor de cada prueba: cuánto rinde un máster típico en ella respecto a su nivel medio (calibrado con todos)
+ const FR={};MS.forEach(s=>{const K=known(s),a=Object.entries(K).map(([k,v])=>[k,aqk(s.g,k,v.t)]).filter(x=>x[1]);if(a.length<3)return;const m=med(a.map(x=>x[1]));a.forEach(([k,v])=>(FR[s.g+'|'+k]=FR[s.g+'|'+k]||[]).push(v/m))});
+ const FAC={};for(const k in FR)if(FR[k].length>=5)FAC[k]=med(FR[k]);const fac=(g,k)=>FAC[g+'|'+k]||1;
+ MS.forEach(s=>{const K=known(s),by={},lev=[];let maxd=0;
+  for(const k in K){const a=aqk(s.g,k,K[k].t);if(!a)continue;const[d,st]=k.split('|'),l=a/fac(s.g,k);lev.push(l);(by[st]=by[st]||[]).push(l);maxd=Math.max(maxd,+d)}
+  for(const st in by)by[st]=by[st].reduce((a,b)=>a+b,0)/by[st].length;
+  s.L=lev.length?{by,lv:med(lev),maxd}:null;
+  s.p=Math.min(1,s.res.filter(r=>lg(r.m)=='master').length/(LG.max_por_jornada*Math.max(1,mm.length)))});
+ const estT=(s,d,st)=>{const b=AQB[s.g+'|'+d+'|'+st],L=s.L;if(!b||!L)return null;let a=fac(s.g,d+'|'+st)*(L.by[st]!=null?.6*L.by[st]+.4*L.lv:L.lv);if(d>=400&&L.maxd<200)a*=.9;return b/Math.cbrt(a/1000)};
+ const kT=(s,d,st)=>known(s)[d+'|'+st];
+ const tFor=(s,d,st)=>kT(s,d,st)?.t??estT(s,d,st);
+ const predict=(s,d,st)=>{const t=tFor(s,d,st);if(!t)return null;let ep=1,ah=null,n=0;
+  for(const x of groups['M'+s.mg]){if(x===s)continue;const tx=tFor(x,+d,st);if(!tx)continue;n+=x.p;if(tx<t){ep+=x.p;if(!ah||tx>ah[1])ah=[x,tx]}}
+  const pl=Math.max(1,Math.round(ep));const b=AQB[s.g+'|'+d+'|'+st],kk=kT(s,+d,st);return{d:+d,st,t,a:b?1000*(b/t)**3:0,src:kk?kk.src:'est',pl,pts:D.PT[pl-1]||0,ah,n:Math.round(n)+1}};
+ const evOf=(c,g)=>c.ev.filter(e=>e[2]==g||e[2]=='X');
+ const pickLiga=(s,c)=>{const a=evOf(c,s.g).map(e=>predict(s,e[0],e[1])).filter(Boolean).sort((x,y)=>y.pts-x.pts||y.a-x.a);a.forEach((p,i)=>p.rec=i<LG.max_por_jornada);return a};
+ const minOf=(s,c,p)=>{const t=c.minimas&&c.minimas[p.d+'|'+p.st];if(!t)return null;const k=(+s.mg.split('|')[1].replace(/[^0-9]/g,'')-20)/5,m=t[s.g][k];return m?[m,m.split(':').reduce((a,b)=>a*60+ +b,0)]:null};
+ const pickCamp=(s,c,bl)=>{const a=[];(c.ses||[]).forEach((ses,k)=>ses.filter(e=>e[2]==s.g||e[2]=='X').forEach(e=>{const p=predict(s,e[0],e[1]);if(p){p.ses=k;const mn=minOf(s,c,p);p.nomin=!!(mn&&p.t>mn[1]);if(bl&&bl.has(p.d+'|'+p.st)){p.full=true;p.pts=0}a.push(p)}}));
+  a.sort((x,y)=>y.pts-x.pts||y.a-x.a);const cnt={};let n=0;a.forEach(p=>{if(!p.nomin&&!p.full&&n<(c.max||4)&&(cnt[p.ses]||0)<(c.max_sesion||9)){p.rec=true;n++;cnt[p.ses]=(cnt[p.ses]||0)+1}});return a};
+ const dd=c=>c.fecha.split('-').reverse().join('/'),days=c=>Math.round((new Date(c.fecha)-new Date(today))/864e5);
+ const minMark=(s,c,p)=>{const mn=minOf(s,c,p);if(!mn)return '';const[m,ms]=mn;return p.t>ms?'<br><small class="mut">'+esc(T('min_need',m))+'</small>':'<br><small class="good">'+esc(T('min_ok',m))+'</small>'};
+ const campRule=c=>c.max?T('camp_max',c.max)+(c.max_sesion?' ('+T('per_session',c.max_sesion)+')':'')+'. '+T('scores',has('puntua_'+c.id)?T('puntua_'+c.id):(c.puntua||'')):'';
+ const planTable=(s,c)=>{if(c.pendiente)return `<p class="mut">${esc(T('pending'))}</p>`;const a=c.tipo=='liga'?pickLiga(s,c):(s.club==SJ?allocCamp(c).get(s):null)||pickCamp(s,c);if(!a.length)return `<p class="mut">${esc(T('no_events'))}</p>`;
+  return `<div class="scroll"><table class="stack"><thead><tr><th>${T('th_event')}</th><th class="n">${T('th_yourtime')}</th><th class="n">${T('th_likely')}</th><th class="n">${c.tipo=='liga'?T('th_lpts'):T('th_cpts')}</th><th>${T('th_up')}</th><th></th></tr></thead><tbody>${a.map(p=>`<tr class="${p.rec?'':'no'}"><td>${esc(evN(p.d,p.st))}${c.ses&&c.ses.length>1?' <small class="mut">· '+esc(T('session',p.ses+1))+'</small>':''}</td><td class="n">${fmt(p.t)}<br><span class="est">${esc(T('src_'+p.src))}</span>${minMark(s,c,p)}</td><td class="n"><span class="pill ${p.pl<=3?'p'+p.pl:''}">${ord(p.pl)}</span> <small class="mut">/~${p.n}</small></td><td class="n">${p.pts}</td><td>${p.full?'<small class="mut">'+esc(T('full'))+'</small>':p.ah?fmt(p.ah[1])+' <small class="mut">('+esc(nice(p.ah[0].name))+(p.ah[0].club==SJ?'':' · '+esc(D.clubs[p.ah[0].club]))+')</small>':'<span class="good">'+esc(T('fav'))+'</span>'}</td><td>${p.rec?'<span class="rec">'+esc(T('signup'))+'</span>':''}</td></tr>`).join('')}</tbody></table></div>`};
+ const CA={};
+ const allocCamp=c=>{if(CA[c.id])return CA[c.id];const sjm=MS.filter(s=>s.club==SJ&&s.L),bl={};let picks;
+  for(let it=0;it<8;it++){picks=new Map(sjm.map(s=>[s,pickCamp(s,c,bl[s.i])]));const slot={};let ch=false;
+   picks.forEach((a,s)=>a.filter(p=>p.rec).forEach(p=>{const k=p.d+'|'+p.st+'|'+s.mg;(slot[k]=slot[k]||[]).push([s,p])}));
+   for(const k in slot){const a=slot[k];if(a.length<=2)continue;a.sort((x,y)=>x[1].t-y[1].t).slice(2).forEach(([s,p])=>{(bl[s.i]=bl[s.i]||new Set).add(p.d+'|'+p.st);ch=true})}
+   if(!ch)break}
+  return CA[c.id]=picks};
+ // ===== relevos: mejor equipo de cada club por categoría (suma de edades a 31/12/2027) con tiempos de 50 m =====
+ const RP=PL.puntos_relevo||[],RCAT=PL.categorias_relevo||{},ageOf=s=>2027-year(s.yob);
+ const T5={},t50=(s,st)=>{const k=s.i+st;if(!(k in T5))T5[k]=tFor(s,50,st);return T5[k]};
+ const comb=(a,k)=>{const r=[],c=[];const f=i=>{if(c.length==k){r.push(c.slice());return}for(let j=i;j<a.length;j++){c.push(a[j]);f(j+1);c.pop()}};f(0);return r};
+ const MED=['Espalda','Braza','Mariposa','Libre'],PERM=(()=>{const r=[];const f=(a,p)=>{if(!a.length){r.push(p);return}a.forEach((x,i)=>f(a.filter((_,j)=>j!=i),p.concat(x)))};f([0,1,2,3],[]);return r})();
+ const bestTeam=(pool,n,st,g,lo,hi)=>{const sx=g=='X'?[['F',n/2],['M',n/2]]:[[g,n]];
+  const cand=([gg,k])=>{const P=pool.filter(s=>s.g==gg);if(st=='Libre')return P.filter(s=>t50(s,'Libre')).sort((a,b)=>t50(a,'Libre')-t50(b,'Libre')).slice(0,k+(n==8?5:6));
+   const u=new Set();MED.forEach(m=>P.filter(s=>t50(s,m)).sort((a,b)=>t50(a,m)-t50(b,m)).slice(0,5).forEach(s=>u.add(s)));return[...u]};
+  const groupsC=sx.map(x=>comb(cand(x),x[1]));if(groupsC.some(c=>!c.length))return null;
+  let best=null;const tryT=m=>{const a=m.reduce((x,s)=>x+ageOf(s),0);if(a<lo||a>hi)return;
+   if(st=='Libre'){const t=m.reduce((x,s)=>x+t50(s,'Libre'),0);if(!best||t<best.t)best={t,team:m.map(s=>[s,'Libre',t50(s,'Libre')]),age:a};return}
+   for(const p of PERM){let t=0,ok=true;for(let i=0;i<4;i++){const v=t50(m[i],MED[p[i]]);if(!v){ok=false;break}t+=v}if(ok&&(!best||t<best.t))best={t,team:p.map((x,i)=>[m[i],MED[x],t50(m[i],MED[x])]).sort((a,b)=>MED.indexOf(a[1])-MED.indexOf(b[1])),age:a}}};
+  if(groupsC.length==1)groupsC[0].forEach(tryT);else groupsC[0].forEach(a=>groupsC[1].forEach(b=>tryT(a.concat(b))));
+  return best};
+ const RELC={};
+ const relayPlan=c=>{if(RELC[c.id])return RELC[c.id];const clubs={};MS.filter(s=>s.L&&s.yob).forEach(s=>(clubs[s.club]=clubs[s.club]||[]).push(s));
+  const out=(c.relevos||[]).map(r=>{const[nx,st,g]=r.split('|'),n=+nx.split('x')[0];
+   const cats=(c.tipo=='liga'?(n==8?RCAT.liga8:RCAT.liga4):RCAT.campeonato).slice().sort((a,b)=>b[0]-a[0]);
+   const byCat=cats.map(()=>[]);
+   for(const cl in clubs){const used=new Set();cats.forEach(([lo,hi],k)=>{const tm=bestTeam(clubs[cl].filter(s=>!used.has(s)),n,st,g,lo,hi);if(tm){tm.team.forEach(x=>used.add(x[0]));byCat[k].push({club:+cl,...tm})}})}
+   return{r,n,st,g,cats:cats.map((ct,k)=>{const a=byCat[k].sort((x,y)=>x.t-y.t);const i=a.findIndex(x=>x.club==SJ);return{ct,teams:a,sj:i>=0?a[i]:null,pl:i+1,pts:i>=0?(RP[i]||0):0}})}});
+  return RELC[c.id]=out};
+ const project=s=>{const cur=s.res.filter(r=>lg(r.m)=='master'&&r.p).map(r=>r.p);const fut=left.flatMap(c=>pickLiga(s,c).filter(p=>p.rec).map(p=>p.pts));const all=cur.concat(fut).sort((a,b)=>b-a);return{tot:all.slice(0,LG.cuentan).reduce((a,b)=>a+b,0),n:cur.length+fut.length}};
+ const mNums=mm.map(m=>(D.meets[m].name.match(/^\d+/)||[''])[0]),joinL=a=>a.length>1?a.slice(0,-1).join(', ')+T('and')+a[a.length-1]:a.join('');
+ $('#figs').innerHTML=[[mine.length,T('fig_sw')],[sjR.length,T('fig_res',D.meets.length)],[pods,T('fig_pods')],[sjPos.map(ord).join(' · '),mm.length==1?T('fig_pos1'):T('fig_posn',joinL(mNums))]].map(f=>`<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+ // lista
+ const draw=()=>{const q=fold($('#q').value).toLowerCase().trim(),l=$('#lg').value;
+  const a=mine.filter(s=>(!q||fold(s.name).toLowerCase().includes(q))&&(!l||(l=='master'?s.mg:l=='ija'?s.ig:s.aa)));
+  $('#cnt').textContent=T('cnt',a.length,mine.length);
+  $('#list').innerHTML=a.map(s=>{const[lab,pos,cl]=s.mg&&l!='aa'?[T('lab_master',catLab(s.mg)),groups['M'+s.mg].indexOf(s)+1,'m']:s.ig&&l!='aa'?[T('lab_ija',s.ig.split('|')[1]=='ABS'?T('abs'):year(s.yob)),groups['I'+s.ig].indexOf(s)+1,'']:[T('lab_aa',CAT(s.aa.cat)),aaPos(s.aa),'a'];
+   return `<a href="#${s.slug}" class="${cl}">${esc(surf(s.name))}<small>${esc(lab)} · ${esc(GS(s.g))}${pos?' · '+esc(T('pos_group',ord(pos))):''}${s.aa&&cl!='a'?' · '+esc(T('tag_aa')):''}</small></a>`}).join('')};
+ $('#q').oninput=draw;$('#lg').onchange=draw;draw();
+ const sm=$('#srcm');if(sm)sm.textContent=D.meets.map((m,i)=>`${meetName(i)} (${m.city}, ${m.date.split('-').reverse().join('/')})`).join('; ');
+ // fuentes y aguas abiertas
+ if(D.BSRC&&/^http/.test(D.BSRC))$('#srcaq').innerHTML=T('src6_link',esc(D.BSRC));
+ if(D.UPD)$('#upd').textContent=T('upd',D.UPD.split('-').reverse().join('/'));
+ if(D.MREC)$('#srcrec').textContent=T('src5_upd',D.MREC.upd);
+ if(AAD){const sjP=AAD.P.filter(p=>/san javier/i.test(p.club));const cats=[...new Set(sjP.filter(p=>p.cat).map(p=>p.g+p.cat))].sort();
+  let a=`<p>${esc(T('aa_intro',AAD.races.length,sjP.length,AAD.cuentan,AAD.circuito))}</p>`;
+  a+=`<div class="scroll"><table class="stack"><thead><tr><th>${T('th_crossing')}</th><th>${T('th_distance')}</th><th class="n">${T('th_finished')}</th><th class="n">${T('th_fromclub')}</th><th>${T('th_bestclub')}</th></tr></thead><tbody>${AAD.races.map((t,i)=>{const c=sjP.flatMap(p=>p.res.filter(r=>r[0]==i).map(r=>[p,r])).sort((x,y)=>x[1][2]-y[1][2]);return `<tr><td><a href="${esc(t.web)}">${esc(t.n)}</a><br><small class="mut">${esc(t.d.split('-').reverse().join('/'))}${t.b?' · bonus':''}</small></td><td>${esc(t.km)}</td><td class="n">${t.total}</td><td class="n">${c.length}</td><td>${c[0]?esc(nice(c[0][0].n))+' · '+esc(c[0][1][1])+' ('+ord(c[0][1][2])+')':''}</td></tr>`}).join('')}</tbody></table></div>`;
+  a+=`<div class="grid2" style="margin-top:18px">${cats.map(k=>{const g=AAG[k],mx=g[0].tot||1,show=g.filter((p,i)=>i<5||/san javier/i.test(p.club));return `<div class="card"><h3>${esc(T('aa_league_h',CAT(k.slice(1)),GL(k[0])))}</h3>${show.map(p=>{const sj=/san javier/i.test(p.club),m=sj&&mine.find(x=>x.aa==p);return `<div class="bar"><span>${ord(g.indexOf(p)+1)} ${m?`<a href="#${m.slug}">${esc(nice(p.n))}</a>`:esc(nice(p.n))}${sj?'':' <small class="mut">· '+esc(p.club)+'</small>'}</span><i class="${sj?'me':''}" style="width:${p.tot/mx*100}%"></i><b>${p.tot}</b></div>`}).join('')}<p class="mut">${esc(T('aa_group_n',g.length))}</p></div>`}).join('')}</div>`;
+  $('#aav').innerHTML=a}else $('#aav').innerHTML=`<p class="mut">${esc(T('no_aa'))}</p>`;
+ // tabla de puntos de la liga máster
+ $('#mpts').innerHTML=bars(D.PT.slice(0,10),19,i=>ord(i+1));
+
+ // próximas competiciones: calendario y estrategia de club
+ {let h=`<h2>${T('h_next')}</h2><p>${esc(T('next_intro'))}</p><div class="grid2">`;
+  next.forEach(c=>{const f=c.ev.filter(e=>e[2]!='M').map(e=>evN(e[0],e[1])),m=c.ev.filter(e=>e[2]!='F').map(e=>evN(e[0],e[1]));
+   h+=`<div class="card"><h3>${esc(compName(c))}</h3><p><b>${dd(c)}</b> · ${esc(loc(c.lugar))} · ${esc(T('days_left',days(c)))}</p>${c.pendiente?`<p class="mut">${esc(T('pending'))}</p>`:`<p><b>${esc(GL('F'))}:</b> ${esc(f.join(', '))}</p><p><b>${esc(GL('M'))}:</b> ${esc(m.join(', '))}</p>`}<p class="mut">${esc(c.tipo=='liga'?T('liga_rule',LG.max_por_jornada):campRule(c))} ${c.normativa?'<a href="'+esc(c.normativa)+'">'+esc(T('normativa'))+'</a>':''}</p></div>`});
+  h+=`</div>`;
+  const sjm=mine.filter(s=>s.mg&&s.L),few=sjm.map(s=>[s,s.res.filter(r=>lg(r.m)=='master'&&r.p).length]).filter(x=>x[1]<LG.minimo_trofeo).sort((a,b)=>a[1]-b[1]||abc(a[0],b[0]));
+  h+=`<div class="grid2" style="margin-top:18px"><div class="card"><h3>${esc(T('few_h',few.length))}</h3><p class="mut">${esc(T('few_p',LG.minimo_trofeo,left.length,LG.max_por_jornada))}</p><div class="list">${few.map(([s,n])=>`<a class="m" href="#${s.slug}">${esc(surf(s.name))}<small>${esc(T('few_item',n,LG.minimo_trofeo-n,s.ms.tot))}</small></a>`).join('')}</div></div>`;
+  const pd=sjm.map(s=>[s,left.flatMap(c=>pickLiga(s,c).filter(p=>p.rec&&p.pl<=3).map(p=>[c,p]))]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length||abc(a[0],b[0]));
+  h+=`<div class="card"><h3>${esc(T('pods_h'))}</h3><p class="mut">${esc(T('pods_p',pd.reduce((a,x)=>a+x[1].length,0),pd.length))}</p><div class="scroll"><table class="stack"><thead><tr><th>${T('th_swimmer')}</th><th class="n">${T('th_pods')}</th><th>${T('th_events')}</th></tr></thead><tbody>${pd.map(([s,a])=>`<tr><td><a href="#${s.slug}">${esc(surf(s.name))}</a> <small class="mut">${esc(GS(s.g))} ${esc(catLab(s.mg))}</small></td><td class="n">${a.length}</td><td>${a.map(([c,p])=>`<span class="pill p${p.pl}">${ord(p.pl)}</span> ${esc(evN(p.d,p.st))} <small class="mut">(${esc(T('jshort',c.id.replace(/\D/g,'')))})</small>`).join(' · ')}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+  const relc=next.filter(c=>c.relevos&&c.relevos.length);
+  if(relc.length){h+=`<h2 style="margin-top:28px">${esc(T('rel_h'))}</h2><p>${esc(T('rel_p'))}</p>`;
+   relc.forEach(c=>{const P=relayPlan(c),rows=P.flatMap(x=>x.cats.filter(k=>k.sj).map(k=>[x,k]));
+    h+=`<div class="card" style="margin:14px 0"><h3>${esc(compName(c))} <small class="mut">· ${dd(c)}</small></h3>${rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>${T('th_relay')}</th><th>${T('th_cat')}</th><th>${T('th_team')}</th><th class="n">${T('th_time')}</th><th class="n">${T('th_pos')}</th><th class="n">${T('th_pts')}</th></tr></thead><tbody>${rows.map(([x,k])=>`<tr><td>${esc(x.r.split('|')[0])} ${esc(ST(x.st))} ${esc(GS(x.g))}</td><td>+${k.ct[0]} <small class="mut">(${esc(T('years',k.sj.age))})</small></td><td>${k.sj.team.map(([s,m,t])=>`<a href="#${s.slug}">${esc(nice(s.name))}</a> <small class="mut">${x.st=='Estilos'?esc(ST(m).toLowerCase())+' ':''}${fmt(t)}</small>`).join('<br>')}</td><td class="n">${fmt(k.sj.t)}</td><td class="n"><span class="pill ${k.pl<=3?'p'+k.pl:''}">${ord(k.pl)}</span> <small class="mut">/${k.teams.length}</small></td><td class="n">${k.pts}</td></tr>`).join('')}</tbody></table></div><p class="mut">${esc(T('rel_total',rows.reduce((a,[x,k])=>a+k.pts,0)))}</p>`:`<p class="mut">${esc(T('rel_none'))}</p>`}</div>`})}
+  $('#proxv').innerHTML=h}
+ // vista del club
+ let h=`<h2>${T('h_club')}</h2>`;
+ mm.forEach((m,k)=>{const t=ranks[k],max=t[0][1];h+=`<div class="card" style="margin:14px 0"><h3>${esc(T('club_meet_h',meetName(m),D.meets[m].city,ord(sjPos[k]),clubPts(m,SJ)))}</h3><p class="mut">${esc(T('club_meet_p'))}</p>${t.map(([c,p])=>`<div class="bar"><span>${esc(D.clubs[c])}</span><i class="${c==SJ?'me':''}" style="width:${p/max*100}%"></i><b>${p}</b></div>`).join('')}</div>`});
+ // puntos fáciles
+ const easy=[];mm.forEach(m=>{const by={};R.filter(r=>r.m==m).forEach(r=>{const k=r.e+'|'+r.cat;(by[k]=by[k]||[]).push(r)});for(const k in by){const a=by[k].filter(r=>r.pl);if(a.length<3&&!by[k].some(r=>SW[r.s].club==SJ)){const[e,c]=k.split('|');easy.push([m,+e,c,a.length])}}});
+ const sjCats={};mine.filter(s=>s.mg).forEach(s=>sjCats[s.mg]=1);
+ const ez=easy.filter(x=>sjCats[D.ev[x[1]][0]+'|'+x[2]]);
+ h+=`<div class="grid2"><div class="card"><h3>${esc(T('easy_h',ez.length))}</h3><p class="mut">${esc(T('easy_p',D.PT[2]))}</p><div class="scroll"><table class="stack"><thead><tr><th>${T('th_meet')}</th><th>${T('th_event')}</th><th>${T('th_cat')}</th><th class="n">${T('th_swam')}</th></tr></thead><tbody>${ez.map(x=>`<tr><td>${esc(D.meets[x[0]].city)}</td><td>${esc(evn(x[1]))} ${esc(GS(D.ev[x[1]][0]))}</td><td>+${esc(x[2].replace('+',''))}</td><td class="n">${x[3]}</td></tr>`).join('')}</tbody></table></div></div>`;
+ // relevos disputados
+ const rel=D.REL.filter(r=>r[4]==SJ);
+ h+=`<div class="card"><h3>${esc(T('relc_h',rel.filter(r=>r[3]==1).length,rel.length))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${T('th_meet')}</th><th>${T('th_relay')}</th><th>${T('th_cat')}</th><th class="n">${T('th_pos')}</th><th class="n">${T('th_time')}</th><th class="n">${T('th_pts')}</th></tr></thead><tbody>${rel.map(r=>`<tr><td>${esc(D.meets[r[0]].city)}</td><td>${esc(evn(r[1]))} ${esc(GS(D.ev[r[1]][0]))}<br><small class="mut">${esc(r[9])}</small></td><td>${esc(r[2])}</td><td class="n">${r[3]?`<span class="pill p${r[3]}">${ord(r[3])}</span>`:esc(r[7])}</td><td class="n">${esc(r[8])}</td><td class="n">${r[6]??''}</td></tr>`).join('')}</tbody></table></div></div></div>`;
+ // líderes
+ const lead=mine.filter(s=>s.mg&&groups['M'+s.mg].indexOf(s)<3).map(s=>[s,groups['M'+s.mg].indexOf(s)+1]);
+ h+=`<h3 style="margin-top:22px">${esc(T('lead_h',mm.length,lead.length))}</h3><div class="list">${lead.map(([s,p])=>`<a class="m" href="#${s.slug}">${esc(surf(s.name))}<small>${esc(T('lead_item',ord(p),GS(s.g),catLab(s.mg),s.ms.tot))}</small></a>`).join('')}</div>`;
+ const il=mine.filter(s=>s.ig&&groups['I'+s.ig].indexOf(s)<3).map(s=>[s,groups['I'+s.ig].indexOf(s)+1]);
+ h+=`<h3 style="margin-top:22px">${esc(T('il_h',il.length))}</h3><div class="list">${il.map(([s,p])=>`<a href="#${s.slug}">${esc(surf(s.name))}<small>${esc(ord(p)+' '+ijaLab(s)+' · '+T('pts_aqua',s.is.tot))}</small></a>`).join('')}</div>`;
+ $('#clubv').innerHTML=h;
+
+ // ficha del nadador
+ const recs=D.REC;
+ function show(s,noScroll){if(!s){$('#ficha').classList.add('hide');return}
+  const res=s.res.slice().sort((a,b)=>a.m-b.m||a.e-b.e);
+  let h=`<p><a href="#nadadores">${esc(T('back'))}</a></p><h2>${esc(nice(s.name))}</h2><p class="mut">${esc(GL(s.g))}${s.yob?' · '+esc(T('born_in',year(s.yob))):''} · ${esc(D.clubs[s.club])}</p>`;
+  // cifras principales
+  const kv=[];
+  if(s.mg){const g=groups['M'+s.mg],pos=g.indexOf(s)+1;kv.push([T('kv_of',ord(pos),g.length),T('kv_master',GS(s.g),catLab(s.mg))]);kv.push([s.ms.tot,T('kv_mpts',Math.min(8,s.ms.n))]);
+   const tgt=pos>3?g[2]:pos>1?g[pos-2]:null;if(tgt)kv.push([tgt.ms.tot-s.ms.tot+1,pos>3?T('kv_to_podium'):T('kv_to_pos',ord(pos-1))]);else kv.push([T('leader'),T('leader_cat')]);}
+  if(s.ig){const g=groups['I'+s.ig],pos=g.indexOf(s)+1;kv.push([T('kv_of',ord(pos),g.length),T('kv_ija',ijaLab(s))]);kv.push([s.is.tot,T('kv_ipts',Math.min(s.is.N,s.is.n),s.is.N)]);
+   const tgt=pos>3?g[2]:pos>1?g[pos-2]:null;if(tgt)kv.push([tgt.is.tot-s.is.tot+1,pos>3?T('kv_to_trophy'):T('kv_to_pos',ord(pos-1))]);else kv.push([T('leader'),T('leader_year')]);}
+  if(s.aa&&s.aa.cat){const g=AAG[s.aa.g+s.aa.cat],pos=g.indexOf(s.aa)+1;kv.push([T('kv_of',ord(pos),g.length),T('kv_aa',CAT(s.aa.cat),GS(s.g))]);kv.push([s.aa.tot,T('kv_aapts',Math.min(AAD.cuentan,s.aa.res.length),AAD.cuentan)])}
+  h+=`<div class="kv">${kv.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>`;
+  if(s.mg&&s.L&&next.length){const n=s.res.filter(r=>lg(r.m)=='master'&&r.p).length,G=groups['M'+s.mg];
+   const proj=G.map(x=>[x,x.L?project(x).tot:x.ms.tot]).sort((a,b)=>b[1]-a[1]),me=proj.findIndex(x=>x[0]===s),pj=proj[me][1];
+   let ph=`<div class="card" style="margin:20px 0"><h3>${esc(T('plan_h'))}</h3>`;
+   ph+=`<div class="kv">${[[pj,T('plan_k1')],[ord(me+1),T('plan_k2')],[left.length*LG.max_por_jornada,T('plan_k3')]].map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>`;
+   if(n<LG.minimo_trofeo)ph+=`<div class="tip">${esc(T('plan_tip',n,LG.minimo_trofeo-n))}</div>`;
+   const lo=Math.max(0,Math.min(me-3,proj.length-6));ph+=`<p style="margin-top:14px"><b>${esc(T('plan_proj'))}</b></p>`+proj.slice(lo,lo+6).map(([x,t])=>`<div class="bar"><span>${ord(proj.findIndex(y=>y[0]===x)+1)} ${esc(nice(x.name))}${x.club==SJ?'':' <small class="mut">· '+esc(D.clubs[x.club])+'</small>'}</span><i class="${x==s?'me':''}" style="width:${t/(proj[0][1]||1)*100}%"></i><b>${t}</b></div>`).join('');
+   next.forEach(c=>{ph+=`<h3 style="margin-top:18px">${esc(compName(c))} <small class="mut">· ${dd(c)} · ${esc(loc(c.lugar))} · ${esc(T('days_left',days(c)))}</small></h3>${c.max?`<p class="mut">${esc(campRule(c))}.${c.p50?' '+esc(T('p50')):''}</p>`:''}${planTable(s,c)}`});
+   ph+=`<p class="mut">${esc(T('plan_how'))}</p></div>`;
+   h+=ph}
+  // consejos
+  const tips=[];
+  if(s.mg){if(s.ms.n<8)tips.push(T('tip_m',s.ms.n,D.PT[D.PT.length-1],D.PT[0]));}
+  if(s.ig){if(s.is.n<s.is.N)tips.push(T('tip_i1',s.is.n,s.is.N,s.is.N-s.is.n,s.is.avg,(s.is.N-s.is.n)*s.is.avg));if(s.is.n<8)tips.push(T('tip_i2',s.is.n));}
+  if(s.aa&&s.aa.res.length<AAD.cuentan)tips.push(T('tip_aa',s.aa.res.length,AAD.cuentan));
+  const best={};res.filter(r=>r.t).forEach(r=>{const a=lg(r.m)=='master'?aqua(r.e,r.t):r.p;if(a&&(!best[r.e]||a>best[r.e].a))best[r.e]={a,t:r.t}});
+  // tabla de resultados
+  const rows=res.map(r=>{const st=lg(r.m)=='master';const field=R.filter(x=>x.m==r.m&&x.e==r.e&&x.cat==r.cat&&x.pl).sort((a,b)=>a.pl-b.pl);
+   const aq=st?aqua(r.e,r.t):r.p;let nx='';
+   if(r.pl&&r.pl>1){const ah=field.find(x=>x.pl==r.pl-1);if(ah){const d=(r.t-ah.t).toFixed(2);nx=esc(st?T('gap_m',d,ord(r.pl-1),D.PT[r.pl-2]-r.p):T('gap',d,ord(r.pl-1)))}}
+   if(r.pl==1&&field[1])nx=`<span class="good">${esc(T('won',(field[1].t-r.t).toFixed(2)))}</span>`;
+   if(!st&&r.t&&r.p){const tt=needT(r.e,r.p+25);nx+=(nx?'<br>':'')+esc(T('plus25',fmt(tt)))}
+   return `<tr><td>${esc(D.meets[r.m].city)}</td><td>${esc(evn(r.e))}</td><td class="n">${r.t?fmt(r.t):esc(r.st)}</td><td class="n">${r.pl?`<span class="pill ${r.pl<=3?'p'+r.pl:''}">${ord(r.pl)}</span> <small class="mut">/${field.length}</small>`:''}</td><td class="n">${st?(r.p??''):''}</td><td class="n">${aq??''}</td><td>${nx}</td></tr>`}).join('');
+  const tipsH=tips.length?`<h3 style="margin-top:18px">${esc(T('tips_h'))}</h3>`+tips.map(t=>`<div class="tip">${esc(t)}</div>`).join(''):'';
+  if(res.length){h+=`<div class="grid2"><div><h3>${esc(T('h_results'))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${T('th_meet')}</th><th>${T('th_event')}</th><th class="n">${T('th_time')}</th><th class="n">${T('th_pos')}</th><th class="n">${T('th_lpts2')}</th><th class="n">${T('th_apts')}</th><th>${T('th_improve')}</th></tr></thead><tbody>${rows}</tbody></table></div><p class="mut">${esc(T('res_note'))}</p></div>`;
+   const be=Object.entries(best).sort((a,b)=>b[1].a-a[1].a);const mx=Math.max(...be.map(x=>x[1].a),1);
+   h+=`<div><h3>${esc(T('strong_h'))}</h3>${be.length?be.map(([e,v],k)=>`<div class="bar"><span>${esc(evn(+e))}</span><i class="${k==0?'me':''}" style="width:${v.a/mx*100}%"></i><b>${v.a}</b></div>`).join('')+`<p class="mut">${esc(T('strong_p'))} ${be.length>1?esc(T('strong_best',evn(+be[0][0]))):''}</p>`:`<p class="mut">${esc(T('no_times'))}</p>`}${tipsH}</div></div>`}
+  else h+=tipsH;
+  // travesías
+  if(s.aa){h+=`<h3 style="margin-top:22px">${esc(T('aa_mine_h'))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${T('th_crossing')}</th><th class="n">${T('th_time')}</th><th class="n">${T('th_overall')}</th><th class="n">${T('th_incat')}</th><th class="n">${T('th_lpos')}</th><th class="n">${T('th_lpts2')}</th></tr></thead><tbody>${s.aa.res.slice().sort((a,b)=>a[0]-b[0]).map(r=>{const t=AAD.races[r[0]];return `<tr><td><a href="${esc(t.web)}">${esc(t.n)}</a><br><small class="mut">${esc(t.d.split('-').reverse().join('/'))} · ${esc(t.km)}${t.b?' · bonus':''}</small></td><td class="n">${esc(r[1]||'')}</td><td class="n">${r[2]??''} <small class="mut">/${t.total}</small></td><td class="n">${r[3]??''} <small class="mut">${esc(r[4])}</small></td><td class="n">${r[5]?`<span class="pill ${r[5]<=3?'p'+r[5]:''}">${ord(r[5])}</span>`:''}</td><td class="n">${r[6]||''}</td></tr>`}).join('')}</tbody></table></div><p class="mut">${esc(T('aa_mine_p'))}</p>`}
+  // clasificación del grupo
+  const gr=(key,score,lab)=>{const g=groups[key];const me=g.indexOf(s);const lo=Math.max(0,Math.min(me-3,g.length-8)),a=g.slice(lo,lo+8);const max=score(g[0])||1;
+   return `<div class="card"><h3>${esc(lab)}</h3>${a.map(x=>`<div class="bar"><span>${ord(g.indexOf(x)+1)} ${esc(nice(x.name))}${x.club==SJ?'':' <small class="mut">· '+esc(D.clubs[x.club])+'</small>'}</span><i class="${x==s?'me':''}" style="width:${score(x)/max*100}%"></i><b>${score(x)}</b></div>`).join('')}<p class="mut">${esc(T('gr_note',g.length))}</p></div>`};
+  h+=`<div class="grid2" style="margin-top:22px">`;
+  if(s.mg)h+=gr('M'+s.mg,x=>x.ms.tot,T('gr_m',catLab(s.mg),GL(s.g).toLowerCase()));
+  if(s.ig)h+=gr('I'+s.ig,x=>x.is.tot,T('gr_i',ijaLab(s)));
+  // récords y mejores marcas
+  let rh='';
+  const gapCell=(df,rt)=>`<td class="n ${df<=0?'good':''}">${df<=0?esc(T('record')):'−'+df.toFixed(2)+' s ('+(df/rt*100).toFixed(1)+' %)'}</td>`;
+  if(s.ig){const age=2026-year(s.yob);const col=s.ig.endsWith('ABS')||age>18?'ABS':String(Math.max(12,age));
+   const r2=Object.entries(best).map(([e,v])=>{const[g,d,st]=D.ev[e];const rec=recs.find(r=>r[0]==g&&r[1]==col&&r[2]==d+' '+st);return{e,v,rec}}).filter(x=>x.rec);
+   rh=`<div class="card"><h3>${esc(T('rec_h',col=='ABS'?T('rec_abs'):T('years',col)))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${T('th_event')}</th><th class="n">${T('th_yourbest')}</th><th class="n">${T('th_mark')}</th><th class="n">${T('th_gap')}</th><th>${T('th_holder')}</th></tr></thead><tbody>${r2.map(x=>{const rt=x.rec[3].split(':').reduce((a,b)=>a*60+ +b,0);const df=x.v.t-rt;return `<tr><td>${esc(evn(+x.e))}</td><td class="n">${fmt(x.v.t)}</td><td class="n">${esc(x.rec[3])}</td>${gapCell(df,rt)}<td>${esc(x.rec[4])}<br><small class="mut">${esc(x.rec[5])}</small></td></tr>`}).join('')}</tbody></table></div><p class="mut">${esc(T('rec_p'))}</p></div>`}
+  if(s.mg){const cat=s.mg.split('|')[1];const r2=Object.keys(best).map(e=>{const all=R.filter(r=>r.e==+e&&r.cat==cat&&r.t&&lg(r.m)=='master');const lb=all.reduce((a,b)=>!a||b.t<a.t?b:a,null);const cb=R.filter(r=>r.e==+e&&r.t&&lg(r.m)=='master'&&SW[r.s].club==SJ&&r.cat==cat).reduce((a,b)=>!a||b.t<a.t?b:a,null);return{e,v:best[e],lb,cb}}).filter(x=>x.lb);
+   const who=x=>x.s==s.i?`<b class="good">${esc(T('you'))}</b>`:esc(nice(SW[x.s].name));
+   rh+=`<div class="card"><h3>${esc(T('sb_h',catLab(s.mg)))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${T('th_event')}</th><th class="n">${T('th_yourbest')}</th><th class="n">${T('th_lbest')}</th><th class="n">${T('th_cbest')}</th></tr></thead><tbody>${r2.map(x=>`<tr><td>${esc(evn(+x.e))}</td><td class="n">${fmt(x.v.t)}</td><td class="n">${fmt(x.lb.t)}<br><small class="mut">${who(x.lb)}</small></td><td class="n">${x.cb?fmt(x.cb.t):''}<br><small class="mut">${x.cb?who(x.cb):''}</small></td></tr>`).join('')}</tbody></table></div><p class="mut">${esc(T('sb_p'))}</p></div>`}
+  if(s.mg&&D.MREC&&s.yob){const age=2026-year(s.yob),lo=Math.floor(age/5)*5,band=lo+'-'+(lo+4);
+   const r3=Object.entries(best).map(([e,v])=>{const[g,d,st]=D.ev[e];const rec=D.MREC.r.find(r=>r[0]==g&&r[1]==band&&r[2]==d+'|'+st);return{e,v,rec}}).filter(x=>x.rec);
+   if(r3.length)rh+=`<div class="card"><h3>${esc(T('mrec_h',band))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${T('th_event')}</th><th class="n">${T('th_yourbest')}</th><th class="n">${T('th_record')}</th><th class="n">${T('th_gap')}</th><th>${T('th_holder')}</th></tr></thead><tbody>${r3.map(x=>{const rt=x.rec[3],df=x.v.t-rt;return `<tr><td>${esc(evn(+x.e))}</td><td class="n">${fmt(x.v.t)}</td><td class="n">${fmt(rt)}</td>${gapCell(df,rt)}<td>${esc(x.rec[4])}</td></tr>`}).join('')}</tbody></table></div><p class="mut">${esc(T('mrec_p',D.MREC.upd,age))}</p></div>`}
+  h+=rh+`</div>`;
+  $('#sw').innerHTML=h;$('#ficha').classList.remove('hide');if(!noScroll)$('#ficha').scrollIntoView();
+ }
+ const route=noScroll=>{const id=bySlug[decodeURIComponent(location.hash.slice(1))];document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==location.hash));if(id!=null)show(id,noScroll);else $('#ficha').classList.add('hide')};
+ window.onhashchange=()=>route();route(!!keep);
+}
+}
+</script>
+</body>
+</html>

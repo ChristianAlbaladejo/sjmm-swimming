@@ -1,0 +1,11 @@
+{
+ "_nota": "Travesías de la Liga Regional de Aguas Abiertas FNRM 2026 con resultados en lineadesalida.net. 'evento' es el id de la distancia de liga (la larga). 'bonus': true para el Campeonato Regional / etapa final (baremo 40-35-32...). Faltan Isla del Fraile (Águilas, 26/07) y Desafío Pecio Fenicio (Mazarrón, 12/09): no están en lineadesalida.net.",
+ "temporada": 2026,
+ "travesias_circuito": 7,
+ "travesias": [
+  {"id": "faro-mazarron", "nombre": "V Vuelta a nado al Faro de Mazarrón", "fecha": "2026-05-01", "lugar": "Puerto de Mazarrón", "evento": 1221, "distancia": "3,2 km", "web": "https://lineadesalida.net/resultados/v-vuelta-a-nado-faro-de-mazarron"},
+  {"id": "la-manga", "nombre": "IV Travesía Solidaria La Manga", "fecha": "2026-06-27", "lugar": "La Manga", "evento": 1318, "distancia": "3,3 km", "web": "https://lineadesalida.net/resultados/iv-travesia-solidaria-la-manga"},
+  {"id": "san-javier", "nombre": "XXI Travesía Internacional Playas de San Javier", "fecha": "2026-07-12", "lugar": "La Manga del Mar Menor", "evento": 1283, "distancia": "4 km", "web": "https://lineadesalida.net/resultados/xxi-travesia-internacional-a-nado-playas-de-san-javier"},
+  {"id": "terreros", "nombre": "XI Travesía Isla San Juan de Terreros · III Regional AA", "fecha": "2026-08-02", "lugar": "San Juan de los Terreros", "evento": 1430, "distancia": "4,5 km", "bonus": true, "web": "https://lineadesalida.net/resultados/travesia-de-la-isla-2026"}
+ ]
+}

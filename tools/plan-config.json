@@ -1,0 +1,379 @@
+{
+ "_nota": "Programa de las próximas competiciones máster, copiado a mano de las normativas FNRM 26/27 (fnrm.es/master-competiciones). Pruebas: 'distancia|Estilo|G' con G = F, M o X (mixta: hay prueba para los dos). 'sesion' agrupa las pruebas por sesión (para el máximo de 2 por sesión). Si cambia una normativa, actualizar aquí.",
+ "liga": {
+  "max_por_jornada": 4,
+  "cuentan": 8,
+  "minimo_trofeo": 6,
+  "normativa": "https://drive.google.com/file/d/1l5jIMHPHNit6xESGjDr1V8UUwZTkPD_M/view",
+  "edad_a": "31/12/2027"
+ },
+ "competiciones": [
+  {
+   "id": "J1",
+   "tipo": "liga",
+   "nombre": "1ª Jornada Liga Máster",
+   "fecha": "2026-11-07",
+   "lugar": "Lorca",
+   "pruebas": [
+    "400|Libre|F",
+    "100|Braza|M",
+    "100|Braza|F",
+    "50|Libre|M",
+    "50|Libre|F",
+    "200|Espalda|M",
+    "200|Espalda|F",
+    "100|Estilos|M"
+   ]
+  },
+  {
+   "id": "J2",
+   "tipo": "liga",
+   "nombre": "2ª Jornada Liga Máster",
+   "fecha": "2026-12-12",
+   "lugar": "Águilas",
+   "pruebas": [
+    "400|Libre|M",
+    "50|Espalda|F",
+    "50|Espalda|M",
+    "100|Mariposa|F",
+    "100|Mariposa|M",
+    "200|Braza|F",
+    "200|Braza|M",
+    "100|Estilos|F"
+   ]
+  },
+  {
+   "id": "INV",
+   "tipo": "campeonato",
+   "nombre": "VIII Campeonato Regional Open Máster de Invierno",
+   "fecha": "2027-01-16",
+   "lugar": "Santa Ana (piscina 25 m)",
+   "max": 4,
+   "max_sesion": 2,
+   "puntua": "16 primeros por prueba y categoría (19, 16, 14…), máximo 2 nadadores por club; relevos doble",
+   "normativa": "https://drive.google.com/file/d/12jVjX9WF8Eu5izPtAW_RrTYR3RxQweZ9/view",
+   "sesiones": [
+    [
+     "400|Libre|F",
+     "400|Libre|M",
+     "50|Mariposa|F",
+     "50|Mariposa|M",
+     "200|Braza|X",
+     "100|Estilos|X",
+     "100|Braza|X",
+     "100|Espalda|X",
+     "50|Braza|F",
+     "50|Braza|M",
+     "50|Libre|F",
+     "50|Libre|M"
+    ],
+    [
+     "200|Libre|X",
+     "100|Mariposa|X",
+     "50|Espalda|F",
+     "50|Espalda|M",
+     "200|Estilos|X",
+     "200|Espalda|X",
+     "100|Libre|F",
+     "100|Libre|M",
+     "200|Mariposa|X"
+    ]
+   ],
+   "minimas": {
+    "400|Libre": {
+     "M": [
+      "5:08.30",
+      "5:18.30",
+      "5:28.30",
+      "5:43.30",
+      "5:58.30",
+      "6:13.30",
+      "6:33.30",
+      "6:53.30",
+      "7:13.30",
+      "7:38.30",
+      "8:03.30",
+      "8:28.30"
+     ],
+     "F": [
+      "6:23.80",
+      "6:33.80",
+      "6:43.80",
+      "6:58.80",
+      "7:13.80",
+      "7:28.80",
+      "7:48.80",
+      "8:08.80",
+      "8:28.80",
+      "8:53.80",
+      "9:18.80",
+      "9:43.80"
+     ]
+    }
+   },
+   "relevos": [
+    "4x50|Estilos|F",
+    "4x50|Estilos|M",
+    "4x50|Libre|F",
+    "4x50|Libre|M",
+    "4x50|Estilos|X",
+    "4x50|Libre|X"
+   ]
+  },
+  {
+   "id": "FON",
+   "tipo": "campeonato",
+   "nombre": "IV Campeonato Regional de Fondo Máster",
+   "fecha": "2027-02-20",
+   "lugar": "Jumilla (piscina 25 m)",
+   "max": 1,
+   "puntua": "16 primeros por categoría (19, 16, 14…), máximo 2 nadadores por club",
+   "normativa": "https://drive.google.com/file/d/1GhURJAGpKgset5jNR3hLIjcUgmtRjpo0/view",
+   "sesiones": [
+    [
+     "1500|Libre|X"
+    ]
+   ]
+  },
+  {
+   "id": "J3",
+   "tipo": "liga",
+   "nombre": "3ª Jornada Liga Máster",
+   "fecha": "2027-03-06",
+   "lugar": "Por definir",
+   "pruebas": [
+    "400|Estilos|F",
+    "200|Estilos|M",
+    "50|Mariposa|F",
+    "50|Mariposa|M",
+    "200|Libre|F",
+    "200|Libre|M",
+    "100|Espalda|F",
+    "100|Espalda|M",
+    "800|Libre|M"
+   ],
+   "relevos": [
+    "4x50|Estilos|X",
+    "4x50|Libre|X"
+   ]
+  },
+  {
+   "id": "J4",
+   "tipo": "liga",
+   "nombre": "4ª Jornada Liga Máster",
+   "fecha": "2027-04-10",
+   "lugar": "¿Jumilla? (por confirmar)",
+   "pruebas": [
+    "400|Estilos|M",
+    "200|Estilos|F",
+    "100|Libre|M",
+    "100|Libre|F",
+    "50|Braza|M",
+    "50|Braza|F",
+    "200|Mariposa|M",
+    "200|Mariposa|F",
+    "800|Libre|F"
+   ],
+   "relevos": [
+    "8x50|Libre|X"
+   ]
+  },
+  {
+   "id": "VER",
+   "tipo": "campeonato",
+   "nombre": "XI Campeonato Regional Open Máster de Verano",
+   "fecha": "2027-05-29",
+   "lugar": "Jumilla (piscina 50 m)",
+   "max": 4,
+   "max_sesion": 2,
+   "p50": true,
+   "puntua": "como el de Invierno",
+   "normativa": "https://drive.google.com/file/d/1LFwukdrXfhHspQ9rcS_LncJIIz-QQenm/view",
+   "sesiones": [
+    [
+     "400|Libre|F",
+     "400|Libre|M",
+     "100|Mariposa|X",
+     "50|Espalda|F",
+     "50|Espalda|M",
+     "100|Braza|X",
+     "200|Estilos|X"
+    ],
+    [
+     "200|Libre|X",
+     "50|Braza|M",
+     "50|Braza|F",
+     "200|Espalda|X",
+     "50|Libre|M",
+     "200|Braza|X"
+    ],
+    [
+     "400|Estilos|F",
+     "400|Estilos|M",
+     "50|Mariposa|F",
+     "50|Mariposa|M",
+     "100|Espalda|X",
+     "200|Mariposa|X",
+     "100|Libre|F",
+     "100|Libre|M",
+     "50|Libre|F"
+    ]
+   ],
+   "minimas": {
+    "400|Libre": {
+     "M": [
+      "5:15.00",
+      "5:25.00",
+      "5:35.00",
+      "5:50.00",
+      "6:05.00",
+      "6:20.00",
+      "6:40.00",
+      "7:00.00",
+      "7:20.00",
+      "7:45.00",
+      "8:10.00",
+      "8:35.00"
+     ],
+     "F": [
+      "6:30.00",
+      "6:40.00",
+      "6:50.00",
+      "7:05.00",
+      "7:20.00",
+      "7:35.00",
+      "7:55.00",
+      "8:15.00",
+      "8:35.00",
+      "9:00.00",
+      "9:25.00",
+      "9:50.00"
+     ]
+    },
+    "400|Estilos": {
+     "M": [
+      "6:15.00",
+      "6:25.00",
+      "6:35.00",
+      "6:50.00",
+      "7:05.00",
+      "7:20.00",
+      "7:45.00",
+      "8:10.00",
+      "8:40.00",
+      "9:15.00",
+      "9:55.00",
+      "10:35.00"
+     ],
+     "F": [
+      "6:45.00",
+      "6:55.00",
+      "7:05.00",
+      "7:20.00",
+      "7:35.00",
+      "7:50.00",
+      "8:15.00",
+      "8:40.00",
+      "9:05.00",
+      "9:45.00",
+      "10:25.00",
+      "11:05.00"
+     ]
+    }
+   },
+   "relevos": [
+    "4x50|Libre|F",
+    "4x50|Libre|M",
+    "4x50|Estilos|X",
+    "4x50|Estilos|F",
+    "4x50|Estilos|M",
+    "4x50|Libre|X"
+   ]
+  },
+  {
+   "id": "MUR",
+   "tipo": "campeonato",
+   "nombre": "XLI Trofeo Ciudad de Murcia Máster",
+   "fecha": "2027-06-05",
+   "lugar": "Murcia (piscina 50 m)",
+   "sesiones": [],
+   "pendiente": true
+  }
+ ],
+ "_minimas": "minimas: marcas mínimas por categoría en orden pre-máster(20), +25, +30 … +75; desde +80 no se exige.",
+ "categorias_relevo": {
+  "liga4": [
+   [
+    80,
+    119
+   ],
+   [
+    120,
+    199
+   ],
+   [
+    200,
+    999
+   ]
+  ],
+  "liga8": [
+   [
+    160,
+    239
+   ],
+   [
+    240,
+    399
+   ],
+   [
+    400,
+    9999
+   ]
+  ],
+  "campeonato": [
+   [
+    80,
+    99
+   ],
+   [
+    100,
+    119
+   ],
+   [
+    120,
+    159
+   ],
+   [
+    160,
+    199
+   ],
+   [
+    200,
+    239
+   ],
+   [
+    240,
+    999
+   ]
+  ]
+ },
+ "puntos_relevo": [
+  38,
+  32,
+  28,
+  26,
+  24,
+  22,
+  20,
+  18,
+  16,
+  14,
+  12,
+  10,
+  8,
+  6,
+  4,
+  2
+ ],
+ "_relevos": "relevos: X = mixto (mitad hombres, mitad mujeres). Categorías por suma de edades a 31/12/2027. En campeonato los relevos puntúan doble que la prueba individual."
+}
