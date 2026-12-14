@@ -5,7 +5,7 @@ const COLS = ['12', '13', '14', '15', '16', '17', '18', 'ABS'];
 const out = [];
 const report = [];
 for (const [file, pool] of [['rec25.txt', 25], ['rec50.txt', 50]]) {
-  const lines = fs.readFileSync(dir + '/' + file, 'utf8').split(/\r?\n/);
+  const lines = fs.readFileSync(dir + '/' + file, 'utf8').split(/\r?\n|\f/);
   let sections = []; let cur = null;
   lines.forEach((l, i) => {
     if (/MEJORES MARCAS (MASCULINAS|FEMENINAS)/.test(l)) { cur = { gender: /MASC/.test(l) ? 'M' : 'F', lines: [] }; sections.push(cur); return; }

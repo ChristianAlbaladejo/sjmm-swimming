@@ -65,6 +65,8 @@ async function pdf(id, out) {
     if (F.R.length < O.R.length * 0.95) bad.push(`resultados ${O.R.length} → ${F.R.length}`);
     if (F.sw.length < O.sw.length * 0.95) bad.push(`nadadores ${O.sw.length} → ${F.sw.length}`);
     if (F.meets.length < O.meets.length) bad.push(`jornadas ${O.meets.length} → ${F.meets.length}`);
+    const junk = F.clubs.filter(c => /Splash|Página|\f/.test(c));
+    if (junk.length) bad.push(`clubes mal leídos: ${junk.length}`);
     for (const k of ['AA', 'MREC', 'AQB', 'PREV', 'REC']) if (O[k] && !F[k]) bad.push(`faltan datos de ${k}`);
     if (bad.length) { console.error('NO SE PUBLICA, datos sospechosos: ' + bad.join('; ')); process.exit(2); }
   }

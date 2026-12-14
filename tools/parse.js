@@ -7,7 +7,7 @@ const toSec = t => { if (!t) return null; const p = t.split(':'); return p.lengt
 const results = [], relays = [], warnings = [];
 const TIME = '(\\d{1,2}:\\d{2}\\.\\d{2}|\\d{2}\\.\\d{2})';
 for (const m of meets) {
-  const lines = fs.readFileSync(dir + '/' + m.file, 'utf8').split(/\r?\n/);
+  const lines = fs.readFileSync(dir + '/' + m.file, 'utf8').split(/\r?\n|\f/); // \f: salto de página (en Linux va pegado al pie de página)
   let ev = null, cat = null, lastRelay = null;
   for (let raw of lines) {
     const l = raw.trim();

@@ -8,7 +8,7 @@ const get = async u => { const r = await fetch(u, H); if (!r.ok) throw new Error
 const pdfText = async (url, name, mode = '-raw') => {
   const f = path.join(W, name);
   fs.writeFileSync(f, Buffer.from(await (await get(url)).arrayBuffer()));
-  return execFileSync('pdftotext', [mode, '-enc', 'UTF-8', f, '-'], { encoding: 'utf8' }).replace(/\r/g, ''); // Windows: CRLF
+  return execFileSync('pdftotext', [mode, '-enc', 'UTF-8', f, '-'], { encoding: 'utf8' }).replace(/\r/g, '').replace(/\f/g, '\n'); // Windows: CRLF; \f: salto de página
 };
 const STROKE = { Freestyle: 'Libre', Backstroke: 'Espalda', Breaststroke: 'Braza', Butterfly: 'Mariposa', Medley: 'Estilos', Libres: 'Libre', Braza: 'Braza', Espalda: 'Espalda', Mariposa: 'Mariposa', Estilos: 'Estilos' };
 const sec = t => t.split(/[:.]/).length === 3 && t.includes(':') ? (+t.split(':')[0]) * 60 + parseFloat(t.split(':')[1]) : t.split(/[:.]/).length === 3 ? (+t.split('.')[0]) * 60 + parseFloat(t.split('.').slice(1).join('.')) : parseFloat(t);
