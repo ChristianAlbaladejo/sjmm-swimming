@@ -36,8 +36,11 @@ jobs:
       - name: Descargar resultados y regenerar datos
         run: |
           export PATH="$GITHUB_WORKSPACE/tools/bin/win:$PATH"
-          pdftotext -v 2>&1 | head -1
-          node tools/update.js
+          pdftotext -v > log.txt 2>&1 || echo "pdftotext no arranca: $?" >> log.txt
+          set +e; node tools/update.js >> log.txt 2>&1; rc=$?; set -e
+          cat log.txt
+          # los avisos (::error::) se ven en la ejecución sin iniciar sesión
+          if [ $rc -ne 0 ]; then tail -15 log.txt | tr '\r\n' '  ' | sed 's/^/::error title=update.js salió con '$rc'::/'; echo; exit $rc; fi
 
       - name: Guardar los datos nuevos en el repositorio
         run: |
