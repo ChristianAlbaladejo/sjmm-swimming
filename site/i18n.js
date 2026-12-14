@@ -2,6 +2,7 @@
 // {0}, {1}… se sustituyen por valores. Los nombres de nadadores, clubes, lugares y competiciones oficiales no se traducen.
 window.I18N = {
 es: {
+ skip: 'Saltar al contenido', th_rec: 'Recomendación',
  to_light: 'Modo claro', to_dark: 'Modo oscuro',
  unofficial: 'Página no oficial',
  upd: 'Datos actualizados el {0}.',
@@ -81,6 +82,7 @@ es: {
  mrec_h: 'Récords de España máster {0} (25 m)', th_record: 'Récord', mrec_p: 'RFEN, actualizado a {0}. Tu grupo de edad: {1} años a 31/12/2026.'
 },
 en: {
+ skip: 'Skip to content', th_rec: 'Recommendation',
  to_light: 'Light mode', to_dark: 'Dark mode',
  unofficial: 'Unofficial page',
  upd: 'Data updated on {0}.',
@@ -160,6 +162,7 @@ en: {
  mrec_h: 'Spanish masters records {0} (25 m)', th_record: 'Record', mrec_p: 'RFEN, updated {0}. Your age group: {1} years at 31/12/2026.'
 },
 fr: {
+ skip: 'Aller au contenu', th_rec: 'Recommandation',
  to_light: 'Mode clair', to_dark: 'Mode sombre',
  unofficial: 'Page non officielle',
  upd: 'Données mises à jour le {0}.',
@@ -239,6 +242,7 @@ fr: {
  mrec_h: 'Records d\'Espagne masters {0} (25 m)', th_record: 'Record', mrec_p: 'RFEN, mis à jour le {0}. Ta tranche d\'âge : {1} ans au 31/12/2026.'
 },
 de: {
+ skip: 'Zum Inhalt springen', th_rec: 'Empfehlung',
  to_light: 'Heller Modus', to_dark: 'Dunkler Modus',
  unofficial: 'Inoffizielle Seite',
  upd: 'Daten aktualisiert am {0}.',
@@ -318,6 +322,7 @@ de: {
  mrec_h: 'Spanische Masters-Rekorde {0} (25 m)', th_record: 'Rekord', mrec_p: 'RFEN, Stand {0}. Deine Altersklasse: {1} Jahre am 31.12.2026.'
 },
 pl: {
+ skip: 'Przejdź do treści', th_rec: 'Zalecenie',
  to_light: 'Tryb jasny', to_dark: 'Tryb ciemny',
  unofficial: 'Strona nieoficjalna',
  upd: 'Dane zaktualizowane {0}.',

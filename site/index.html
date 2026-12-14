@@ -42,7 +42,7 @@ input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{ou
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:16px}
 .list a{display:block;text-decoration:none;background:var(--card);border-radius:10px;padding:10px 12px;border-left:5px solid var(--sky);min-height:44px}
 .list a small{display:block;color:var(--mut)}
-.list a.m{border-left-color:var(--acc)}.rec{display:inline-block;background:#B8431A;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}.est{color:var(--mut);font-size:12px}tr.no td{opacity:.6}.list a.a{border-left-color:var(--ink)}
+.list a.m{border-left-color:var(--acc)}.rec{display:inline-block;background:#B8431A;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}.est{color:var(--mut);font-size:12px}tr.no td{color:var(--mut)}.list a.a{border-left-color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mut);font-size:13px}
@@ -67,10 +67,13 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}
 footer{padding:30px 0;color:var(--mut);font-size:14px}
 .hide{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;z-index:10;background:#fff;color:var(--navy);padding:10px 14px;border-radius:8px;font-weight:700}.skip:focus{top:8px}
+#ficha h2:focus{outline:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style><script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
-<body>
+</style><script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const t of document.querySelectorAll('table.stack:not([role])')){t.setAttribute('role','table');t.querySelectorAll('thead,tbody').forEach(x=>x.setAttribute('role','rowgroup'));t.querySelectorAll('tr').forEach(x=>x.setAttribute('role','row'));t.querySelectorAll('th').forEach(x=>x.setAttribute('role','columnheader'));t.querySelectorAll('td').forEach(x=>x.setAttribute('role','cell'))}for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body><a class="skip" href="#nadadores" data-i18n="skip"></a>
 <header><div class="wrap hero">
  <div>
   <div class="brand"><img src="img/logo.png" alt="SJMM Swimming, Club Natación San Javier Mar Menor" width="600" height="250"><small data-i18n="unofficial"></small></div>
@@ -81,8 +84,8 @@ footer{padding:30px 0;color:var(--mut);font-size:14px}
  <div class="figs" id="figs"></div>
 </div></header>
 <nav><div class="wrap" id="nav"><a href="#nadadores" data-i18n="nav_sw"></a><a href="#proximas" data-i18n="nav_next"></a><a href="#club" data-i18n="nav_club"></a><a href="#aguas-abiertas" data-i18n="nav_aa"></a><a href="#reglas" data-i18n="nav_rules"></a><a href="#fuentes" data-i18n="nav_src"></a><span class="tools"><button id="theme" type="button"></button><select id="lang" data-i18n-aria="lang_aria"></select></span></div></nav>
-<main>
-<section id="nadadores"><div class="wrap"><h2 data-i18n="h_sw"></h2><p class="mut" id="cnt" data-i18n="loading"></p><div class="list" id="list"></div></div></section>
+<main id="main">
+<section id="nadadores"><div class="wrap"><h2 data-i18n="h_sw"></h2><p class="mut" id="cnt" aria-live="polite" data-i18n="loading"></p><div class="list" id="list"></div></div></section>
 <section id="ficha" class="hide"><div class="wrap" id="sw"></div></section>
 <section id="proximas"><div class="wrap" id="proxv"><h2 data-i18n="h_next"></h2></div></section>
 <section id="club"><div class="wrap" id="clubv"><h2 data-i18n="h_club"></h2></div></section>
@@ -244,7 +247,7 @@ function init(D,keep){
  const minMark=(s,c,p)=>{const mn=minOf(s,c,p);if(!mn)return '';const[m,ms]=mn;return p.t>ms?'<br><small class="mut">'+esc(T('min_need',m))+'</small>':'<br><small class="good">'+esc(T('min_ok',m))+'</small>'};
  const campRule=c=>c.max?T('camp_max',c.max)+(c.max_sesion?' ('+T('per_session',c.max_sesion)+')':'')+'. '+T('scores',has('puntua_'+c.id)?T('puntua_'+c.id):(c.puntua||'')):'';
  const planTable=(s,c)=>{if(c.pendiente)return `<p class="mut">${esc(T('pending'))}</p>`;const a=c.tipo=='liga'?pickLiga(s,c):(s.club==SJ?allocCamp(c).get(s):null)||pickCamp(s,c);if(!a.length)return `<p class="mut">${esc(T('no_events'))}</p>`;
-  return `<div class="scroll"><table class="stack"><thead><tr><th>${T('th_event')}</th><th class="n">${T('th_yourtime')}</th><th class="n">${T('th_likely')}</th><th class="n">${c.tipo=='liga'?T('th_lpts'):T('th_cpts')}</th><th>${T('th_up')}</th><th></th></tr></thead><tbody>${a.map(p=>`<tr class="${p.rec?'':'no'}"><td>${esc(evN(p.d,p.st))}${c.ses&&c.ses.length>1?' <small class="mut">· '+esc(T('session',p.ses+1))+'</small>':''}</td><td class="n">${fmt(p.t)}<br><span class="est">${esc(T('src_'+p.src))}</span>${minMark(s,c,p)}</td><td class="n"><span class="pill ${p.pl<=3?'p'+p.pl:''}">${ord(p.pl)}</span> <small class="mut">/~${p.n}</small></td><td class="n">${p.pts}</td><td>${p.full?'<small class="mut">'+esc(T('full'))+'</small>':p.ah?fmt(p.ah[1])+' <small class="mut">('+esc(nice(p.ah[0].name))+(p.ah[0].club==SJ?'':' · '+esc(D.clubs[p.ah[0].club]))+')</small>':'<span class="good">'+esc(T('fav'))+'</span>'}</td><td>${p.rec?'<span class="rec">'+esc(T('signup'))+'</span>':''}</td></tr>`).join('')}</tbody></table></div>`};
+  return `<div class="scroll"><table class="stack"><thead><tr><th>${T('th_event')}</th><th class="n">${T('th_yourtime')}</th><th class="n">${T('th_likely')}</th><th class="n">${c.tipo=='liga'?T('th_lpts'):T('th_cpts')}</th><th>${T('th_up')}</th><th><span class="sr">${T('th_rec')}</span></th></tr></thead><tbody>${a.map(p=>`<tr class="${p.rec?'':'no'}"><td>${esc(evN(p.d,p.st))}${c.ses&&c.ses.length>1?' <small class="mut">· '+esc(T('session',p.ses+1))+'</small>':''}</td><td class="n">${fmt(p.t)}<br><span class="est">${esc(T('src_'+p.src))}</span>${minMark(s,c,p)}</td><td class="n"><span class="pill ${p.pl<=3?'p'+p.pl:''}">${ord(p.pl)}</span> <small class="mut">/~${p.n}</small></td><td class="n">${p.pts}</td><td>${p.full?'<small class="mut">'+esc(T('full'))+'</small>':p.ah?fmt(p.ah[1])+' <small class="mut">('+esc(nice(p.ah[0].name))+(p.ah[0].club==SJ?'':' · '+esc(D.clubs[p.ah[0].club]))+')</small>':'<span class="good">'+esc(T('fav'))+'</span>'}</td><td>${p.rec?'<span class="rec">'+esc(T('signup'))+'</span>':''}</td></tr>`).join('')}</tbody></table></div>`};
  const CA={};
  const allocCamp=c=>{if(CA[c.id])return CA[c.id];const sjm=MS.filter(s=>s.club==SJ&&s.L),bl={};let picks;
   for(let it=0;it<8;it++){picks=new Map(sjm.map(s=>[s,pickCamp(s,c,bl[s.i])]));const slot={};let ch=false;
@@ -390,7 +393,7 @@ function init(D,keep){
    const r3=Object.entries(best).map(([e,v])=>{const[g,d,st]=D.ev[e];const rec=D.MREC.r.find(r=>r[0]==g&&r[1]==band&&r[2]==d+'|'+st);return{e,v,rec}}).filter(x=>x.rec);
    if(r3.length)rh+=`<div class="card"><h3>${esc(T('mrec_h',band))}</h3><div class="scroll"><table class="stack"><thead><tr><th>${T('th_event')}</th><th class="n">${T('th_yourbest')}</th><th class="n">${T('th_record')}</th><th class="n">${T('th_gap')}</th><th>${T('th_holder')}</th></tr></thead><tbody>${r3.map(x=>{const rt=x.rec[3],df=x.v.t-rt;return `<tr><td>${esc(evn(+x.e))}</td><td class="n">${fmt(x.v.t)}</td><td class="n">${fmt(rt)}</td>${gapCell(df,rt)}<td>${esc(x.rec[4])}</td></tr>`}).join('')}</tbody></table></div><p class="mut">${esc(T('mrec_p',D.MREC.upd,age))}</p></div>`}
   h+=rh+`</div>`;
-  $('#sw').innerHTML=h;$('#ficha').classList.remove('hide');if(!noScroll)$('#ficha').scrollIntoView();
+  $('#sw').innerHTML=h;$('#ficha').classList.remove('hide');const t2=$('#sw h2');t2.tabIndex=-1;if(!noScroll){$('#ficha').scrollIntoView();t2.focus({preventScroll:true})}
  }
  const route=noScroll=>{const id=bySlug[decodeURIComponent(location.hash.slice(1))];document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==location.hash));if(id!=null)show(id,noScroll);else $('#ficha').classList.add('hide')};
  window.onhashchange=()=>route();route(!!keep);
