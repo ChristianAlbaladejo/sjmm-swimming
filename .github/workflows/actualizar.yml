@@ -19,13 +19,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # En Windows porque el pdftotext que trae Git for Windows (xpdf) es el mismo con el que se
-  # ajustó la lectura de los PDF. El de Linux (poppler) lee algunas líneas de otra forma.
   actualizar:
-    runs-on: windows-latest
-    defaults:
-      run:
-        shell: bash
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,8 +31,8 @@ jobs:
         with:
           node-version: 22
 
-      - name: Comprobar pdftotext
-        run: pdftotext -v 2>&1 | head -2
+      - name: Instalar pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pdftotext -v 2>&1 | head -1
 
       - name: Descargar resultados y regenerar datos
         run: node tools/update.js
@@ -51,16 +49,10 @@ jobs:
             git push
           fi
 
-  publicar:
-    needs: actualizar
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main   # incluye los datos que acaba de guardar el paso anterior
+      # TEMPORAL: texto de los PDF tal como lo lee poppler, para ajustar el lector. Quitar después.
+      - name: Copiar textos de los PDF (temporal)
+        run: mkdir -p site/_raw && cp work/*.raw site/_raw/
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
