@@ -4,39 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nadadores CN San Javier Mar Menor</title>
-<meta name="claude:search" content="Panel de estadísticas de los nadadores de un club de natación en la Liga Máster y la Liga Infantil-Junior-Absoluta regional, más el reglamento de la liga de aguas abiertas. Cada nadador busca su nombre y ve sus resultados, su puesto en su categoría, cuántos puntos le faltan para el podio y qué tiempos necesita para sumar más puntos o batir mejores marcas. Estilo de informe deportivo con franjas azul cielo y acentos naranjas.">
+<meta name="claude:search" content="Panel de estadísticas de los nadadores de un club de natación en la Liga Máster y la Liga Infantil-Junior-Absoluta regional, más el reglamento de la liga de aguas abiertas. Cada nadador busca su nombre y ve sus resultados, su puesto en su categoría, cuántos puntos le faltan para el podio y qué tiempos necesita para sumar más puntos o batir mejores marcas. Con el logo y los colores del club: azul marino, azul claro y naranja. Página no oficial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="img/favicon.png">
+<meta name="theme-color" content="#182B81">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--mut:light-dark(#4d6178,#9db1c7);--sky:#4fb3e8;--deep:light-dark(#10223a,#081120);--line:light-dark(#dbe7f1,#22364f);--card:light-dark(#f3f8fc,#112238);--acc:#ff7a1a;--good:light-dark(#0a7f55,#3fd39a)}
+:root{color-scheme:light dark;--navy:#182B81;--bg:light-dark(#fff,#0b1430);--ink:light-dark(#121c4a,#e8eefb);--mut:light-dark(#4b5675,#a4b0cf);--sky:#0696D6;--deep:light-dark(#182B81,#0f1c5c);--line:light-dark(#dde3f2,#26335f);--card:light-dark(#f2f5fc,#141f45);--acc:#E2582A;--acc-ink:light-dark(#B8431A,#FF8F63);--good:light-dark(#0a7f55,#3fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:19px;line-height:1.2}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Open Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Open Sans',system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,34px);color:light-dark(var(--navy),#fff)}h3{font-size:19px;line-height:1.2}
 a{color:inherit}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-header{background:var(--sky);color:#0b1726;padding:28px 0 30px}
+header{background:linear-gradient(180deg,#fff 0%,#fff 55%,#e3f3fb 100%);color:#121c4a;padding:22px 0 30px;border-bottom:6px solid var(--navy);box-shadow:inset 0 -6px 0 -0px var(--navy),0 6px 0 var(--acc)}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.brand img{height:clamp(64px,10vw,96px);width:auto;display:block}.brand small{background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+header h1{color:var(--navy)}header .find select,header .find input{border-color:var(--navy)}
 header p{margin:.2em 0 0;max-width:70ch}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
 nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
-nav a[aria-current]{background:var(--acc);color:#10223a}
+nav a[aria-current]{background:#fff;color:var(--navy);box-shadow:inset 0 -3px 0 var(--acc)}nav a:hover{background:#ffffff1f}
 #lang{margin-left:auto;flex:none;position:sticky;right:0;box-shadow:-10px 0 10px var(--deep);background:var(--deep);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
-.fig{background:#ffffffd9;border-radius:12px;padding:12px 14px;color:#10223a}
-.fig b{display:block;font:700 34px/1 Outfit,sans-serif}
+.fig{background:#fff;border-radius:12px;padding:12px 14px;color:#121c4a;border-top:4px solid var(--sky);box-shadow:0 1px 4px #182b8126}
+.fig b{display:block;font:800 34px/1 'Open Sans',sans-serif;color:var(--navy)}
 .fig span{font-size:14px}
 section{padding:34px 0;border-bottom:1px solid var(--line)}
 .find{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-input,select{font:16px Inter,sans-serif;padding:11px 12px;border:2px solid #10223a;border-radius:10px;background:#fff;color:#10223a;min-height:46px}
+input,select{font:16px 'Open Sans',sans-serif;padding:11px 12px;border:2px solid #121c4a;border-radius:10px;background:#fff;color:#121c4a;min-height:46px}
 input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #q{flex:1 1 260px}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:16px}
 .list a{display:block;text-decoration:none;background:var(--card);border-radius:10px;padding:10px 12px;border-left:5px solid var(--sky);min-height:44px}
 .list a small{display:block;color:var(--mut)}
-.list a.m{border-left-color:var(--acc)}.rec{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}.est{color:var(--mut);font-size:12px}tr.no td{opacity:.6}.list a.a{border-left-color:var(--ink)}
+.list a.m{border-left-color:var(--acc)}.rec{display:inline-block;background:#B8431A;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}.est{color:var(--mut);font-size:12px}tr.no td{opacity:.6}.list a.a{border-left-color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mut);font-size:13px}
@@ -49,14 +53,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .bar i{display:block;height:14px;border-radius:7px;background:var(--sky)}
 .bar i.me{background:var(--acc)}
 .mut{color:var(--mut)}
-.acc{color:var(--acc);font-weight:700}
+.acc{color:var(--acc-ink);font-weight:700}
 .good{color:var(--good);font-weight:600}
 .tip{border-left:5px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:8px 0}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
 @media(max-width:800px){.hero{grid-template-columns:1fr}}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
 .kv div{background:var(--card);border-radius:12px;padding:10px 12px}
-.kv b{display:block;font:700 28px/1.1 Outfit,sans-serif}
+.kv b{display:block;font:800 28px/1.1 'Open Sans',sans-serif}
 .kv span{font-size:13px;color:var(--mut)}
 details{margin-top:10px}summary{cursor:pointer;font-weight:600;min-height:32px}
 footer{padding:30px 0;color:var(--mut);font-size:14px}
@@ -67,6 +71,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px}
 <body>
 <header><div class="wrap hero">
  <div>
+  <div class="brand"><img src="img/logo.png" alt="SJMM Swimming, Club Natación San Javier Mar Menor" width="600" height="250"><small data-i18n="unofficial"></small></div>
   <h1 data-i18n="h1">C.N. San Javier Mar Menor, temporada 26/27</h1>
   <p id="lead" data-i18n="lead"></p>
   <div class="find"><input id="q" type="search" data-i18n-ph="q_ph" data-i18n-aria="q_aria" autocomplete="off"><select id="lg" data-i18n-aria="lg_aria"><option value="" data-i18n="opt_all"></option><option value="master" data-i18n="opt_master"></option><option value="ija" data-i18n="opt_ija"></option><option value="aa" data-i18n="opt_aa"></option></select></div>

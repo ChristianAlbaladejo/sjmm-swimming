@@ -19,11 +19,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # En Windows con el pdftotext de xpdf incluido en tools/bin/win: es el mismo con el que se
+  # ajustó la lectura de los PDF. El de Linux (poppler) junta palabras de algunos nombres.
   actualizar:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -31,11 +33,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Instalar pdftotext
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pdftotext -v 2>&1 | head -1
-
       - name: Descargar resultados y regenerar datos
-        run: node tools/update.js
+        run: |
+          export PATH="$GITHUB_WORKSPACE/tools/bin/win:$PATH"
+          pdftotext -v 2>&1 | head -1
+          node tools/update.js
 
       - name: Guardar los datos nuevos en el repositorio
         run: |
@@ -49,10 +51,16 @@ jobs:
             git push
           fi
 
-      # TEMPORAL: texto de los PDF tal como lo lee poppler, para ajustar el lector. Quitar después.
-      - name: Copiar textos de los PDF (temporal)
-        run: mkdir -p site/_raw && cp work/*.raw site/_raw/
-
+  publicar:
+    needs: actualizar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # incluye los datos que acaba de guardar el paso anterior
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

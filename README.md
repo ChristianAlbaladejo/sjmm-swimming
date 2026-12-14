@@ -5,6 +5,7 @@ Web con los resultados de la Liga Máster, la Liga IJA y las travesías de aguas
 - `site/`: la web (index.html, i18n.js con los textos, data.json con los datos).
 - `tools/`: el actualizador. `node tools/update.js` descarga los resultados publicados por la FNRM, Línea de Salida, World Aquatics y la RFEN y regenera `site/data.json`. Necesita Node 18+ y `pdftotext`.
 - `tools/plan-config.json`: calendario y normativa de las competiciones que quedan (revisarlo cuando salga una normativa nueva).
+- `tools/bin/win/`: pdftotext de xpdf 4.00 que usa GitHub Actions para leer los PDF igual que en local.
 - `tools/aa-config.json`: travesías de aguas abiertas (añadir aquí las nuevas).
 - `work/prev2526/data.json`: marcas máster 25/26, usadas para estimar tiempos.
 

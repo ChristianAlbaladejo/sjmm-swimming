@@ -8,6 +8,14 @@ const results = [], relays = [], warnings = [];
 const TIME = '(\\d{1,2}:\\d{2}\\.\\d{2}|\\d{2}\\.\\d{2})';
 for (const m of meets) {
   const lines = fs.readFileSync(dir + '/' + m.file, 'utf8').split(/\r?\n|\f/); // \f: salto de página (en Linux va pegado al pie de página)
+  // En las pruebas largas (con parciales) xpdf parte el resultado en dos líneas:
+  // "TORRES FERNANDEZ, Sara 12 Club" + "10:04.26 482 4." → se juntan en una.
+  for (let i = 0; i < lines.length - 1; i++) {
+    const a = lines[i].trim(), b = lines[i + 1].trim();
+    if (/^[^\d\s][^,]*, .+ \d{2} \S/.test(a) && !new RegExp(TIME).test(a) && new RegExp('^' + TIME + '(\\s+\\d+(?:,\\d{2})?)?\\s+\\d+\\.$').test(b)) {
+      lines[i] = a + ' ' + b; lines[i + 1] = '';
+    }
+  }
   let ev = null, cat = null, lastRelay = null;
   for (let raw of lines) {
     const l = raw.trim();
