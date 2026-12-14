@@ -10,7 +10,7 @@
 <link rel="icon" href="img/favicon.png">
 <meta name="theme-color" content="#182B81">
 <style>
-:root{color-scheme:light dark;--navy:#182B81;--bg:light-dark(#fff,#0b1430);--ink:light-dark(#121c4a,#e8eefb);--mut:light-dark(#4b5675,#a4b0cf);--sky:#0696D6;--deep:light-dark(#182B81,#0f1c5c);--line:light-dark(#dde3f2,#26335f);--card:light-dark(#f2f5fc,#141f45);--acc:#E2582A;--acc-ink:light-dark(#B8431A,#FF8F63);--good:light-dark(#0a7f55,#3fd39a)}
+:root{color-scheme:light dark;--navy:#182B81;--bg:light-dark(#edf1f8,#0b1430);--ink:light-dark(#121c4a,#e8eefb);--mut:light-dark(#4b5675,#a4b0cf);--sky:#0696D6;--deep:light-dark(#182B81,#0f1c5c);--line:light-dark(#d6ddec,#26335f);--card:light-dark(#f8faff,#141f45);--acc:#E2582A;--acc-ink:light-dark(#B8431A,#FF8F63);--good:light-dark(#0a7f55,#3fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Open Sans',system-ui,sans-serif;overflow-x:clip}
@@ -19,15 +19,17 @@ h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,34px);color:ligh
 a{color:inherit}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
-header{background:linear-gradient(180deg,#fff 0%,#fff 55%,#e3f3fb 100%);color:#121c4a;padding:22px 0 30px;border-bottom:6px solid var(--navy);box-shadow:inset 0 -6px 0 -0px var(--navy),0 6px 0 var(--acc)}
-.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.brand img{height:clamp(64px,10vw,96px);width:auto;display:block}.brand small{background:var(--navy);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
-header h1{color:var(--navy)}header .find select,header .find input{border-color:var(--navy)}
+header{background:light-dark(linear-gradient(180deg,#f7f9fd 0%,#eef3fa 55%,#d9ebf6 100%),linear-gradient(180deg,#0f1c5c 0%,#0b1430 100%));color:var(--ink);padding:22px 0 30px;border-bottom:6px solid var(--navy);box-shadow:inset 0 -6px 0 -0px var(--navy),0 6px 0 var(--acc)}
+.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.brand img{height:clamp(64px,10vw,96px);width:auto;display:block;background:#fff;border-radius:12px;padding:4px 8px}.brand small{background:light-dark(var(--navy),#ffffff26);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+header h1{color:light-dark(var(--navy),#fff)}header .find select,header .find input{border-color:var(--navy)}
 header p{margin:.2em 0 0;max-width:70ch}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
 nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;font-size:15px}
 nav a[aria-current]{background:#fff;color:var(--navy);box-shadow:inset 0 -3px 0 var(--acc)}nav a:hover{background:#ffffff1f}
-#lang{margin-left:auto;flex:none;position:sticky;right:0;box-shadow:-10px 0 10px var(--deep);background:var(--deep);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
+.tools{margin-left:auto;flex:none;position:sticky;right:0;display:flex;gap:6px;align-items:center;background:var(--deep);box-shadow:-10px 0 10px var(--deep);padding-left:4px}
+#theme{background:var(--deep);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;min-width:40px;min-height:36px;font-size:18px;line-height:1;cursor:pointer}
+#lang{background:var(--deep);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
 .fig{background:#fff;border-radius:12px;padding:12px 14px;color:#121c4a;border-top:4px solid var(--sky);box-shadow:0 1px 4px #182b8126}
 .fig b{display:block;font:800 34px/1 'Open Sans',sans-serif;color:var(--navy)}
@@ -67,7 +69,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px}
 .hide{display:none}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+</style><script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header><div class="wrap hero">
  <div>
@@ -78,7 +80,7 @@ footer{padding:30px 0;color:var(--mut);font-size:14px}
  </div>
  <div class="figs" id="figs"></div>
 </div></header>
-<nav><div class="wrap" id="nav"><a href="#nadadores" data-i18n="nav_sw"></a><a href="#proximas" data-i18n="nav_next"></a><a href="#club" data-i18n="nav_club"></a><a href="#aguas-abiertas" data-i18n="nav_aa"></a><a href="#reglas" data-i18n="nav_rules"></a><a href="#fuentes" data-i18n="nav_src"></a><select id="lang" data-i18n-aria="lang_aria"></select></div></nav>
+<nav><div class="wrap" id="nav"><a href="#nadadores" data-i18n="nav_sw"></a><a href="#proximas" data-i18n="nav_next"></a><a href="#club" data-i18n="nav_club"></a><a href="#aguas-abiertas" data-i18n="nav_aa"></a><a href="#reglas" data-i18n="nav_rules"></a><a href="#fuentes" data-i18n="nav_src"></a><span class="tools"><button id="theme" type="button"></button><select id="lang" data-i18n-aria="lang_aria"></select></span></div></nav>
 <main>
 <section id="nadadores"><div class="wrap"><h2 data-i18n="h_sw"></h2><p class="mut" id="cnt" data-i18n="loading"></p><div class="list" id="list"></div></div></section>
 <section id="ficha" class="hide"><div class="wrap" id="sw"></div></section>
@@ -153,8 +155,12 @@ const CAL=[['01/05/2026','V Vuelta a nado al Faro de Mazarrón','Puerto de Mazar
 const staticDyn=()=>{$('#aa1').innerHTML=bars(AA1,40,i=>ord(i+1));$('#aa2').innerHTML=bars(AA2,40,i=>ord(i+1));
  $('#aacal').innerHTML=CAL.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')};
 staticDyn();
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const themeBtn=()=>{const b=$('#theme'),dk=isDark();b.textContent=dk?'☀':'☾';b.title=T(dk?'to_light':'to_dark');b.setAttribute('aria-label',b.title)};
+$('#theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}themeBtn()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeBtn);themeBtn();
 let DATA=null;
-$('#lang').onchange=e=>{LANG=e.target.value;try{localStorage.setItem('lang',LANG)}catch(x){}const q=$('#q').value,l=$('#lg').value;applyStatic();$('#q').value=q;$('#lg').value=l;staticDyn();if(DATA)init(DATA,true)};
+$('#lang').onchange=e=>{LANG=e.target.value;try{localStorage.setItem('lang',LANG)}catch(x){}const q=$('#q').value,l=$('#lg').value;applyStatic();themeBtn();$('#q').value=q;$('#lg').value=l;staticDyn();if(DATA)init(DATA,true)};
 
 fetch('data.json').then(r=>r.json()).then(d=>{DATA=d;init(d)}).catch(e=>{console.error(e);$('#cnt').textContent=T('load_err')});
 
